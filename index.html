@@ -1,0 +1,3305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC3資訊素養綜合能力國際專業認證 線上模擬測驗系統（第 1–166 題完整版）</title>
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --primary-main: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .main-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    /* 選項卡片樣式 */
+    .option-card {
+      border: 2px solid var(--border-light);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background-color: #fff;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+      background-color: #f8fafc;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary-main);
+      background-color: #eff6ff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+
+    .option-card.correct-ans {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+    }
+
+    .option-card.wrong-ans {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    /* 是非題大型卡片按鈕 */
+    .tf-btn {
+      border: 2px solid var(--border-light);
+      border-radius: 0.85rem;
+      padding: 1.1rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      transition: all 0.18s ease;
+      background: #fff;
+      color: var(--text-dark);
+    }
+
+    .tf-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .tf-btn.selected-o {
+      border-color: #16a34a;
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .tf-btn.selected-x {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* 題目導覽方格 */
+    .nav-grid-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-grid-btn.answered {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .nav-grid-btn.current {
+      background-color: #2563eb !important;
+      color: #fff !important;
+      border-color: #1d4ed8 !important;
+      transform: scale(1.06);
+    }
+
+    /* 結構化配對/表格區塊 */
+    .visual-table {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .visual-table th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .statement-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 0.9rem 1.1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+
+    .explanation-box {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 0.65rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      color: #92400e;
+    }
+
+    .badge-type-tf { background-color: #e0f2fe; color: #0369a1; }
+    .badge-type-single { background-color: #ede9fe; color: #6d28d9; }
+    .badge-type-multi { background-color: #fef3c7; color: #b45309; }
+
+    @media (max-width: 576px) {
+      .tf-btn {
+        padding: 0.85rem;
+        font-size: 1rem;
+      }
+      .nav-grid-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="confirmReturnHome(event)">
+        <i class="bi bi-mortarboard-fill fs-4"></i>
+        <span>IC3資訊素養綜合能力國際專業認證 測驗系統</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 text-white small">
+        <span class="badge bg-light text-primary fw-semibold">完整題庫 1–166 題</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <!-- ==================== 1. 測驗設定畫面 ==================== -->
+    <section id="setupSection">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="main-card p-4 p-md-5">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div>
+                <h1 class="h3 fw-bold mb-1">測驗範圍與出題設定</h1>
+                <p class="text-muted mb-0">收錄完整題庫第 1 至 166 題（含是非題、多子題是非題、單選題、圖表還原題與複選題）</p>
+              </div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                <i class="bi bi-database-check me-1"></i>題庫總數：166 題
+              </span>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- 範圍設定 -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <label for="startQ" class="form-label fw-semibold">起始題號（1 ~ 166）</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-skip-start-fill text-primary"></i></span>
+                  <input type="number" class="form-control form-control-lg" id="startQ" min="1" max="166" value="1" />
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <label for="endQ" class="form-label fw-semibold">結束題號（1 ~ 166）</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-skip-end-fill text-primary"></i></span>
+                  <input type="number" class="form-control form-control-lg" id="endQ" min="1" max="166" value="166" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 快速範圍選擇 -->
+            <div class="mb-4">
+              <div class="small text-muted fw-semibold mb-2">快速範圍預設：</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="setRange(1, 166)">全部題庫 (1–166)</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="setRange(1, 70)">是非題專區 (1–70)</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="setRange(71, 113)">單選題專區 (71–113)</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="setRange(114, 144)">複選題專區 (114–144)</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" onclick="setRange(145, 166)">新增綜合題 (145–166)</button>
+              </div>
+            </div>
+
+            <!-- 範圍統計預覽面板 -->
+            <div class="alert alert-light border rounded-3 mb-4" id="rangePreviewBox">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="fw-semibold text-dark">
+                  <i class="bi bi-pie-chart-fill text-primary me-1"></i>
+                  目前選定範圍：<span id="previewRangeText" class="text-primary">第 1 題 ～ 第 166 題</span>（共 <span id="previewTotalCount" class="fw-bold">166</span> 題）
+                </div>
+                <div class="d-flex flex-wrap gap-2 small">
+                  <span class="badge badge-type-tf px-2 py-1">是非題：<span id="previewTfCount">74</span> 題</span>
+                  <span class="badge badge-type-single px-2 py-1">單選題：<span id="previewSingleCount">58</span> 題</span>
+                  <span class="badge badge-type-multi px-2 py-1">複選題：<span id="previewMultiCount">34</span> 題</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 出題數量設定 -->
+            <div class="mb-4">
+              <label for="quizCount" class="form-label fw-semibold">
+                亂數出題數（目前範圍最多可出 <span id="maxCountLabel" class="text-primary fw-bold">166</span> 題）
+              </label>
+              <div class="row g-2 align-items-center">
+                <div class="col-sm-5">
+                  <input type="number" class="form-control form-control-lg" id="quizCount" min="1" max="166" value="20" />
+                </div>
+                <div class="col-sm-7">
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount(10)">10 題</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount(20)">20 題</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount(30)">30 題</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount(40)">40 題</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount(50)">50 題</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="setQuizCount('all')">全部範圍</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 進階選項 -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">測驗模式</label>
+                <div class="d-flex flex-column gap-2">
+                  <div class="form-check border rounded-3 p-2 ps-4 bg-light">
+                    <input class="form-check-input" type="radio" name="examMode" id="modeExam" value="exam" checked />
+                    <label class="form-check-label w-100 cursor-pointer" for="modeExam">
+                      <div class="fw-semibold">整份交卷模擬考模式</div>
+                      <div class="small text-muted">模擬真實考試，全部作答完畢後統一計分與檢討</div>
+                    </label>
+                  </div>
+                  <div class="form-check border rounded-3 p-2 ps-4 bg-light">
+                    <input class="form-check-input" type="radio" name="examMode" id="modePractice" value="practice" />
+                    <label class="form-check-label w-100 cursor-pointer" for="modePractice">
+                      <div class="fw-semibold">逐題即時對答案練習模式</div>
+                      <div class="small text-muted">作答後可立即點擊「檢查答案」查看對錯與解析</div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">出題順序與選項設定</label>
+                <div class="border rounded-3 p-3 bg-light h-100 d-flex flex-column justify-content-center gap-3">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="shuffleQuestions" checked />
+                    <label class="form-check-label fw-medium" for="shuffleQuestions">隨機打亂題目順序（亂數抽題）</label>
+                  </div>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="shuffleOptions" />
+                    <label class="form-check-label fw-medium" for="shuffleOptions">隨機打亂一般文字選項順序</label>
+                    <div class="form-text mt-0">註：圖片/配對結構題維持原始編號以免對應混淆</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 錯誤提示框 -->
+            <div id="setupAlert" class="alert alert-danger d-none" role="alert"></div>
+
+            <!-- 開始按鈕 -->
+            <div class="d-grid">
+              <button type="button" class="btn btn-primary btn-lg fw-bold py-3 rounded-3 shadow-sm" onclick="startQuiz()">
+                <i class="bi bi-play-circle-fill me-2"></i>開始線上模擬測驗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 測驗進行畫面 ==================== -->
+    <section id="quizSection" class="d-none">
+      <!-- 頂部狀態列 -->
+      <div class="main-card p-3 mb-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold fs-5 text-primary" id="progressText">第 1 / 20 題</span>
+            <span class="badge bg-secondary-subtle text-secondary" id="modeBadge">模擬考模式</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-light text-dark border px-3 py-2 fs-6">
+              <i class="bi bi-stopwatch text-primary me-1"></i><span id="timerDisplay">00:00</span>
+            </span>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmSubmitQuiz()">
+              <i class="bi bi-send-check me-1"></i>提前交卷
+            </button>
+          </div>
+        </div>
+        <div class="progress" style="height: 8px;">
+          <div id="progressBar" class="progress-bar bg-primary" role="progressbar" style="width: 5%;"></div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- 左側/上方：題目作答區 -->
+        <div class="col-lg-8">
+          <div class="main-card p-4">
+            <!-- 題目標籤 -->
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="badge px-3 py-2" id="qTypeBadge">是非題</span>
+                <span class="badge bg-dark-subtle text-dark px-2 py-2" id="qOrigNumBadge">題庫題號：#001</span>
+              </div>
+              <span class="text-muted small font-monospace" id="qCodeBadge">[CH07P.202] 0049</span>
+            </div>
+
+            <!-- 題目主幹敘述 -->
+            <div id="qPromptArea" class="mb-3 fs-6 lh-base"></div>
+
+            <!-- 視覺化配對/表格區域（若有） -->
+            <div id="qVisualArea" class="mb-4 d-none"></div>
+
+            <!-- 選項作答區 -->
+            <div id="qOptionsArea" class="mb-4"></div>
+
+            <!-- 練習模式即時回饋區 -->
+            <div id="practiceFeedbackArea" class="d-none mb-4"></div>
+
+            <!-- 底部操作按鈕 -->
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary px-4" id="prevBtn" onclick="prevQuestion()">
+                <i class="bi bi-arrow-left me-1"></i>上一題
+              </button>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-warning fw-semibold px-3 d-none" id="checkAnsBtn" onclick="checkCurrentPracticeAnswer()">
+                  <i class="bi bi-check2-circle me-1"></i>檢查答案
+                </button>
+                <button type="button" class="btn btn-primary px-4" id="nextBtn" onclick="nextQuestion()">
+                  下一題<i class="bi bi-arrow-right ms-1"></i>
+                </button>
+                <button type="button" class="btn btn-success fw-bold px-4 d-none" id="submitBtn" onclick="confirmSubmitQuiz()">
+                  <i class="bi bi-check-circle-fill me-1"></i>確認交卷
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側/下方：題目導覽面板 -->
+        <div class="col-lg-4">
+          <div class="main-card p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h2 class="h6 fw-bold mb-0"><i class="bi bi-grid-3x3-gap-fill text-primary me-1"></i>題目導覽面板</h2>
+              <span class="small text-muted" id="answeredCountText">已答 0 / 20</span>
+            </div>
+            <div class="d-flex gap-3 small text-muted mb-3">
+              <span><span class="d-inline-block rounded-1 me-1" style="width:12px;height:12px;background:#2563eb;"></span>目前</span>
+              <span><span class="d-inline-block rounded-1 me-1" style="width:12px;height:12px;background:#dbeafe;border:1px solid #93c5fd;"></span>已答</span>
+              <span><span class="d-inline-block rounded-1 me-1" style="width:12px;height:12px;background:#fff;border:1px solid #cbd5e1;"></span>未答</span>
+            </div>
+            <div id="questionNavGrid" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 測驗結果與檢討畫面 ==================== -->
+    <section id="resultSection" class="d-none">
+      <!-- 成績總覽卡片 -->
+      <div class="main-card p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-md-4 text-center border-end-md">
+            <div class="text-muted fw-semibold mb-1">總成績（百分制）</div>
+            <div class="display-2 fw-bold text-primary mb-1" id="finalScore">85</div>
+            <div class="badge bg-primary-subtle text-primary fs-6 px-3 py-2 rounded-pill" id="finalRatioText">
+              答對 17 / 20 題
+            </div>
+            <div class="text-muted small mt-2">
+              <i class="bi bi-clock-history me-1"></i>作答總耗時：<span id="finalTimeText" class="fw-semibold">03 分 24 秒</span>
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <h3 class="h5 fw-bold mb-3">各題型答題統計</h3>
+            <div class="row g-3 mb-4" id="categoryStatsGrid"></div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-danger fw-semibold" id="retryWrongBtn" onclick="retryWrongQuestions()">
+                <i class="bi bi-arrow-repeat me-1"></i>錯題重新測驗 (<span id="wrongCountBadge">0</span> 題)
+              </button>
+              <button type="button" class="btn btn-primary fw-semibold" onclick="restartSameSettings()">
+                <i class="bi bi-shuffle me-1"></i>同範圍重新抽題
+              </button>
+              <button type="button" class="btn btn-outline-secondary fw-semibold" onclick="returnToHome()">
+                <i class="bi bi-house-door me-1"></i>返回首頁重新設定
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 檢討篩選列 -->
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h3 class="h5 fw-bold mb-0"><i class="bi bi-journal-check text-primary me-2"></i>逐題詳細解析檢討</h3>
+        <div class="btn-group" role="group">
+          <button type="button" class="btn btn-primary active" id="filterAllBtn" onclick="filterReview('all')">全部題目</button>
+          <button type="button" class="btn btn-outline-primary" id="filterWrongBtn" onclick="filterReview('wrong')">只看錯題</button>
+          <button type="button" class="btn btn-outline-primary" id="filterCorrectBtn" onclick="filterReview('correct')">只看答對</button>
+        </div>
+      </div>
+
+      <!-- 檢討列表容器 -->
+      <div id="reviewListContainer" class="d-flex flex-column gap-3"></div>
+    </section>
+  </div>
+
+  <!-- 確認交卷 / 返回首頁 Bootstrap Modal（取代 alert/confirm） -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="confirmModalTitle">確認操作</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body py-3" id="confirmModalBody">確定要執行此操作嗎？</div>
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary fw-semibold" id="confirmModalOkBtn">確定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /**
+     * =========================================================================
+     * 完整題庫資料（第 1 至 166 題）
+     * 題型代碼說明：
+     * - "tf"       : 單一是非題（answer: "O" | "X"）
+     * - "multi_tf" : 多子題組合是非題（subItems: [{text, answer}], answer: ["O","X",...]）
+     * - "single"   : 單選題（options: [{key, text}], answer: "1"~"4" 或 "A"~"E"）
+     * - "multi"    : 複選題（selectCount: N, options: [{key, text}], answer: ["2","3"] 或 ["C","E","F"]）
+     * =========================================================================
+     */
+    const QUESTION_BANK = [
+      // ==================== 第一部分｜是非題（第 1–70 題） ====================
+      {
+        id: 1, type: "tf", code: "[CH07P.202] 0049",
+        prompt: "您是專案小組的成員之一您需要對小組提出建設性的貢獻對於下列每一項敘述，如果該敘述可讓您提出建設性的貢獻，請選取 [ 正確 ]；如果不能，請選取 [ 錯誤 ]",
+        statement: "了解您的角色，以及如何為小組的成功盡己之力",
+        answer: "O",
+        explanation: "清楚了解自己在團隊中的角色與職責，並思考如何為專案目標貢獻心力，是提出建設性貢獻的基礎。"
+      },
+      {
+        id: 2, type: "tf", code: "[CH08P.234] 0061",
+        prompt: "對於下列驗證方法，如果屬於多重要素發證，請選取 [ 是 ]；如果不是，請選取 [ 否 ]",
+        statement: "透過簡訊接收的簡訊傳送 PIN 碼",
+        answer: "O",
+        explanation: "透過手機簡訊接收一次性的 PIN 碼屬於「您擁有的東西（持有物驗證因素）」，可用於多重要素驗證（MFA）。"
+      },
+      {
+        id: 3, type: "tf", code: "[CH08P.235] 0064",
+        prompt: "對於下列每一項有關技術導向自動化的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "自動化會導致新的工作職務出現",
+        answer: "O",
+        explanation: "技術導向自動化雖然會取代部分重複性工作，但同時也會創造設計、維護、分析與管理自動化系統的新工作職務。"
+      },
+      {
+        id: 4, type: "tf", code: "[CH03P.87] 0016",
+        prompt: "分析下列關於職場的敘述，以及職場與社群媒體使用與隱私權的相關程度請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "您可能因為自己在下班時間張貼的社群媒體訊息而遭到解雇",
+        answer: "O",
+        explanation: "若下班時間在社群媒體發布不當言論、洩漏公司機密或損害公司聲譽，雇主仍可能依公司規範予以懲處甚至解雇。"
+      },
+      {
+        id: 5, type: "tf", code: "[CH06P.184] 0045",
+        prompt: "您是某個學生小組的成員，該小組每天早晨都會舉行視訊會議有位小組成員在整場視訊會議中不發一語這名靦腆的小組成員不但成績優秀，而且擁有傑出的技術技能對於下列每一項有關如何與害羞內向小組成員互動的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "視訊會議時，讓報告人以外的所有成員都靜音",
+        answer: "O",
+        explanation: "在視訊會議中讓非報告人靜音可減少背景雜音干擾，營造更有秩序且友善的發言環境，有助於內向成員安心表達。"
+      },
+      {
+        id: 6, type: "tf", code: "[CH03P.87] 0017",
+        prompt: "分析下列關於職場的敘述，以及職場與社群媒體使用與隱私權的相關程度請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "雇主可以限制您個人社群媒體帳戶的張貼內容",
+        answer: "X",
+        explanation: "雇主通常無權直接限制員工個人私人社群媒體帳戶的發文自由（除非涉及公司機密或違法），但員工仍需為公開言論負責。"
+      },
+      {
+        id: 7, type: "tf", code: "[CH08P.235] 0063",
+        prompt: "對於下列每一項有關技術導向自動化的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "自動化會取代某些現有的工作職務",
+        answer: "O",
+        explanation: "高度重複性、規則明確的任務最容易被自動化技術取代。"
+      },
+      {
+        id: 8, type: "tf", code: "[CH03P.87] 0015",
+        prompt: "分析下列關於職場的敘述，以及職場與社群媒體使用與隱私權的相關程度請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "雇主可以監視您的社群媒體貼文",
+        answer: "O",
+        explanation: "公開的社群媒體貼文任何人都可瀏覽，雇主或人資部門完全可以檢視與監看公開貼文。"
+      },
+      {
+        id: 9, type: "tf", code: "[CH05P.147] 0027",
+        prompt: "您正在建立一個無障礙網站，因此，需要找出視障人士也能夠使用該網站的最佳做法在下列各項動作中，若為最佳做法，請選取 [ 是 ]；若非最佳做法，請選取 [ 否 ]",
+        statement: "使用紋理顯示對比度",
+        answer: "X",
+        explanation: "針對視障或低視力使用者，應使用高對比色彩或替代文字，而非單靠紋理來顯示對比度。"
+      },
+      {
+        id: 10, type: "tf", code: "[CH05P.161] 0034",
+        prompt: "您在公司網站上張貼影片，網站使用者抱怨載入影片需花費很長的時間，因此您需要將影片載入時間縮短對於下列每個動作，如果該動作可讓影片更快載入，請選取 [ 是 ]；如果無法，請選取 [ 否 ]",
+        statement: "將影片轉換成 HTML5",
+        answer: "O",
+        explanation: "HTML5 原生支援現代網頁影音串流與高效編碼格式，不需額外外掛程式即可更快載入播放。"
+      },
+      {
+        id: 11, type: "tf", code: "[CH03P.85] 0014",
+        prompt: "您白天在建築設計公司工作，晚上參加社區大學的設計課程您擁有公司與學校所提供的電子郵件帳戶，個人電子郵件則是使用 Gmail 帳戶您需要傳送內含私人資訊的電子郵件訊息，但不要雇主或學校使用該訊息請針對下列每項敘述，如果雇主或學校可使用該訊息，請選取 [ 是 ]；如果不可使用，請選取 [ 否 ]",
+        statement: "在學校電腦上，使用個人帳戶發送電子郵件",
+        answer: "X",
+        explanation: "使用個人 Gmail 帳戶發送的郵件儲存在個人雲端信箱中，學校或雇主無法直接存取該郵件帳戶內容（但仍應注意公用電腦的登出安全）。"
+      },
+      {
+        id: 12, type: "tf", code: "[CH03P.85] 0013",
+        prompt: "您白天在建築設計公司工作，晚上參加社區大學的設計課程您擁有公司與學校所提供的電子郵件帳戶，個人電子郵件則是使用 Gmail 帳戶您需要傳送內含私人資訊的電子郵件訊息，但不要雇主或學校使用該訊息請針對下列每項敘述，如果雇主或學校可使用該訊息，請選取 [ 是 ]；如果不可使用，請選取 [ 否 ]",
+        statement: "在個人電腦上，使用學校帳戶發送電子郵件",
+        answer: "O",
+        explanation: "只要使用學校提供的電子郵件帳戶發信，該郵件就會經過學校伺服器並受學校管理政策管轄，因此學校可以使用/存取該訊息。"
+      },
+      {
+        id: 13, type: "tf", code: "[CH08P.232] 0056",
+        prompt: "電子廢棄物 ( 電子垃圾 ) 是指捨棄、捐贈或交付給回收商之使用過的電子產品對於下列每一項有關電子垃圾的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "電子垃圾是全球增長最緩慢的廢棄物種類",
+        answer: "X",
+        explanation: "電子垃圾是全球增長「最快」的固體廢棄物種類之一，而非最緩慢。"
+      },
+      {
+        id: 14, type: "tf", code: "[CH05P.158] 0032",
+        prompt: "您正在為網站上的影像新增替代文字在下列各類資訊中，若該資訊為替代文字的必要資訊，請選取 [ 是 ]；若非必要資訊，請選取 [ 否 ]",
+        statement: "與影像用途相關的內容與詳細資料",
+        answer: "X",
+        explanation: "替代文字（Alt Text）應簡潔描述影像本身傳達的視覺內容，不需包含冗長的背景詳細資料或版權資訊。"
+      },
+      {
+        id: 15, type: "tf", code: "[CH03P.88] 0018",
+        prompt: "您發現同學在社群媒體上張貼某些可疑的內容對於下列每種內容類型，如果應向執法人員回報，請選取 [ 是 ]；如果不應回報，請選取 [ 否 ]",
+        statement: "明天歷史考卷的複本",
+        answer: "X",
+        explanation: "外流考卷屬於違反校規或學術誠信問題，應向學校師長或行政單位回報，而非執法人員（警察）。"
+      },
+      {
+        id: 16, type: "tf", code: "[CH03P.83] 0005",
+        prompt: "您需要妥善保護自己的個人識別資訊 (PII)請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "使用多重要素驗證會提高外來者存取您 PII 的風險",
+        answer: "X",
+        explanation: "多重要素驗證（MFA）會大幅「降低」而非提高未經授權者存取個人識別資訊的風險。"
+      },
+      {
+        id: 17, type: "tf", code: "[CH05P.147] 0026",
+        prompt: "您正在建立一個無障礙網站，因此，需要找出視障人士也能夠使用該網站的最佳做法在下列各項動作中，若為最佳做法，請選取 [ 是 ]；若非最佳做法，請選取 [ 否 ]",
+        statement: "使用對比色彩",
+        answer: "O",
+        explanation: "前景文字與背景之間使用高對比色彩，可讓低視力或色覺辨認障礙者更清楚閱讀內容。"
+      },
+      {
+        id: 18, type: "tf", code: "[CH07P.203] 0052",
+        prompt: "您的小組正在線上進行專案作業您希望小組能夠順利完成專案在下列各項敘述中，對於使線上小組順利運行的相關策略，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "僅使用非同步通訊來提高效率",
+        answer: "X",
+        explanation: "線上團隊合作應結合「同步通訊」（如視訊會議即時討論）與「非同步通訊」（如電子郵件、共用文件），僅用非同步通訊容易造成溝通延遲與誤解。"
+      },
+      {
+        id: 19, type: "tf", code: "[CH03P.88] 0020",
+        prompt: "您發現同學在社群媒體上張貼某些可疑的內容對於下列每種內容類型，如果應向執法人員回報，請選取 [ 是 ]；如果不應回報，請選取 [ 否 ]",
+        statement: "對學校社團成員暴力威脅",
+        answer: "O",
+        explanation: "涉及人身安全與暴力威脅屬於違法及危險行為，應立即向執法人員（警方）回報。"
+      },
+      {
+        id: 20, type: "tf", code: "[CH07P.202] 0050",
+        prompt: "您是專案小組的成員之一您需要對小組提出建設性的貢獻對於下列每一項敘述，如果該敘述可讓您提出建設性的貢獻，請選取 [ 正確 ]；如果不能，請選取 [ 錯誤 ]",
+        statement: "了解您必須立即發言，並中斷他人談論您不贊同的想法",
+        answer: "X",
+        explanation: "隨意打斷他人發言會破壞團隊信任與溝通品質，應尊重傾聽後再理性提出建議。"
+      },
+      {
+        id: 21, type: "tf", code: "[CH07P.202] 0047",
+        prompt: "您是專案小組的成員之一您需要對小組提出建設性的貢獻對於下列每一項敘述，如果該敘述可讓您提出建設性的貢獻，請選取 [ 正確 ]；如果不能，請選取 [ 錯誤 ]",
+        statement: "了解該專案的最終目標及達到目標的步驟",
+        answer: "O",
+        explanation: "掌握專案最終目標與執行步驟，才能確保個人工作方向與團隊一致並提出有效貢獻。"
+      },
+      {
+        id: 22, type: "tf", code: "[CH06P.184] 0046",
+        prompt: "您是某個學生小組的成員，該小組每天早晨都會舉行視訊會議有位小組成員在整場視訊會議中不發一語這名靦腆的小組成員不但成績優秀，而且擁有傑出的技術技能對於下列每一項有關如何與害羞內向小組成員互動的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "避免談及這位成員的個人事蹟，因為這會引起不必要的關注",
+        answer: "O",
+        explanation: "對害羞內向的成員，避免在眾人面前過度聚焦其個人私事或公開點名吹捧，可減少其焦慮與壓力。"
+      },
+      {
+        id: 23, type: "tf", code: "[CH05P.161] 0036",
+        prompt: "您在公司網站上張貼影片，網站使用者抱怨載入影片需花費很長的時間，因此您需要將影片載入時間縮短對於下列每個動作，如果該動作可讓影片更快載入，請選取 [ 是 ]；如果無法，請選取 [ 否 ]",
+        statement: "以未壓縮版本取代該影片",
+        answer: "X",
+        explanation: "未壓縮的影片檔案極為龐大，會導致載入時間大幅增加，完全相反。"
+      },
+      {
+        id: 24, type: "tf", code: "[CH03P.83] 0004",
+        prompt: "您需要妥善保護自己的個人識別資訊 (PII)請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "網站所收集的 PII 會被用於身分竊盜",
+        answer: "O",
+        explanation: "若網站遭駭或未妥善保護收集到的個人識別資訊（PII），駭客便可能利用這些資料進行身分竊盜。"
+      },
+      {
+        id: 25, type: "tf", code: "[CH05P.161] 0035",
+        prompt: "您在公司網站上張貼影片，網站使用者抱怨載入影片需花費很長的時間，因此您需要將影片載入時間縮短對於下列每個動作，如果該動作可讓影片更快載入，請選取 [ 是 ]；如果無法，請選取 [ 否 ]",
+        statement: "降低影片解析度",
+        answer: "O",
+        explanation: "適度降低影片解析度可有效縮小檔案容量，進而縮短網頁載入與緩衝時間。"
+      },
+      {
+        id: 26, type: "tf", code: "[CH03P.84] 0010",
+        prompt: "您需要充分保護線上隱私權針對下列每個動作，如果該動作有助於保護線上隱私權，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "開啟所有電子郵件訊息，確保其中不包含惡意程式碼",
+        answer: "X",
+        explanation: "隨意開啟可疑電子郵件反而可能觸發追蹤像素或惡意附件，危害隱私與資安。"
+      },
+      {
+        id: 27, type: "tf", code: "[CH06P.184] 0044",
+        prompt: "您是某個學生小組的成員，該小組每天早晨都會舉行視訊會議有位小組成員在整場視訊會議中不發一語這名靦腆的小組成員不但成績優秀，而且擁有傑出的技術技能對於下列每一項有關如何與害羞內向小組成員互動的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "探尋靦腆成員的想法，建議與小組分享",
+        answer: "O",
+        explanation: "主動、友善地詢問內向成員的專業意見並鼓勵分享，能讓其感受到被重視並發揮技術長才。"
+      },
+      {
+        id: 28, type: "tf", code: "[CH09P.248] 0068",
+        prompt: "正在撰寫研究論文的您，需要將參考文獻加入至作品對於下列每一種情境，如果您必須加入參考文獻，請選取 [ 是 ]；如果不需要，請選取 [ 否 ]",
+        statement: "您撰寫了全新的原創內容",
+        answer: "X",
+        explanation: "完全由自己發想撰寫的原創內容不屬於引用他人作品，因此不需要加入參考文獻。"
+      },
+      {
+        id: 29, type: "tf", code: "[CH03P.85] 0011",
+        prompt: "您白天在建築設計公司工作，晚上參加社區大學的設計課程您擁有公司與學校所提供的電子郵件帳戶，個人電子郵件則是使用 Gmail 帳戶您需要傳送內含私人資訊的電子郵件訊息，但不要雇主或學校使用該訊息請針對下列每項敘述，如果雇主或學校可使用該訊息，請選取 [ 是 ]；如果不可使用，請選取 [ 否 ]",
+        statement: "在智慧型手機上，使用公司帳戶發送電子郵件",
+        answer: "O",
+        explanation: "不論使用何種裝置（包含私人手機），只要透過公司電子郵件帳戶發送訊息，雇主就有權存取與監管公司信箱中的郵件。"
+      },
+      {
+        id: 30, type: "tf", code: "[CH05P.158] 0030",
+        prompt: "您正在為網站上的影像新增替代文字在下列各類資訊中，若該資訊為替代文字的必要資訊，請選取 [ 是 ]；若非必要資訊，請選取 [ 否 ]",
+        statement: "影像著作權",
+        answer: "X",
+        explanation: "替代文字是為了向螢幕閱讀器使用者說明影像內容，影像著作權資訊應放在圖說或版權聲明處，而非替代文字中。"
+      },
+      {
+        id: 31, type: "tf", code: "[CH03P.84] 0009",
+        prompt: "您需要充分保護線上隱私權針對下列每個動作，如果該動作有助於保護線上隱私權，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "對多個帳戶使用相同認證",
+        answer: "X",
+        explanation: "在多個網站使用相同帳號密碼（撞庫風險），一旦單一網站外洩，所有帳戶的隱私都會連帶遭殃。"
+      },
+      {
+        id: 32, type: "tf", code: "[CH07P.203] 0051",
+        prompt: "您的小組正在線上進行專案作業您希望小組能夠順利完成專案在下列各項敘述中，對於使線上小組順利運行的相關策略，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "讓小組成員能夠在 OneNote 筆記本中收集資訊",
+        answer: "O",
+        explanation: "使用共用的數位筆記本（如 OneNote）集中整理資料與筆記，有助於線上團隊資訊同步與協作。"
+      },
+      {
+        id: 33, type: "tf", code: "[CH08P.234] 0062",
+        prompt: "對於下列驗證方法，如果屬於多重要素發證，請選取 [ 是 ]；如果不是，請選取 [ 否 ]",
+        statement: "可測試使用者為真人或垃圾郵件傀儡程式的 CAPTCHA 訊息",
+        answer: "X",
+        explanation: "CAPTCHA（驗證碼）是用來區分人類與自動化機器人程式，並非用來驗證使用者身分的「多重要素驗證（MFA）」因素。"
+      },
+      {
+        id: 34, type: "tf", code: "[CH09P.248] 0070",
+        prompt: "正在撰寫研究論文的您，需要將參考文獻加入至作品對於下列每一種情境，如果您必須加入參考文獻，請選取 [ 是 ]；如果不需要，請選取 [ 否 ]",
+        statement: "您改寫了某篇雜誌文章的內容",
+        answer: "O",
+        explanation: "即使是改寫（Paraphrase）他人的文章觀點或內容，仍必須註明出處並加入參考文獻，否則仍構成抄襲。"
+      },
+      {
+        id: 35, type: "tf", code: "[CH03P.82] 0003",
+        prompt: "您必須讓自己的數位公民素養保有最新知識對於下列每一項要素，如果應定期檢閱，請選取 [ 是 ]；如果不需要定期檢閱，請選取 [ 否 ]",
+        statement: "社群媒體隱私權設定",
+        answer: "O",
+        explanation: "社群平台經常更新隱私條款與功能，定期檢閱並調整隱私權設定是數位公民保護個資的重要習慣。"
+      },
+      {
+        id: 36, type: "tf", code: "[CH06P.183] 0040",
+        prompt: "對於下列各項與客戶及同事進行數位通訊的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "避免直接說明訊息的目的",
+        answer: "X",
+        explanation: "專業數位通訊應在主旨與開頭清楚直接地說明訊息目的，以節省收件者時間並避免誤解。"
+      },
+      {
+        id: 37, type: "tf", code: "[CH03P.88] 0019",
+        prompt: "您發現同學在社群媒體上張貼某些可疑的內容對於下列每種內容類型，如果應向執法人員回報，請選取 [ 是 ]；如果不應回報，請選取 [ 否 ]",
+        statement: "抱怨某個老師",
+        answer: "X",
+        explanation: "單純抱怨老師屬於言論表達或情緒抒發，未涉及犯罪或人身安全威脅，不應向執法人員報案。"
+      },
+      {
+        id: 38, type: "tf", code: "[CH04P.112] 0022",
+        prompt: "對於下列每個搜尋主題，如果布林值搜尋有助於更快找到相同結果，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "在非洲以外的地區進行野生動物之旅",
+        answer: "O",
+        explanation: "可使用布林運算子 NOT（例如：\"野生動物之旅\" NOT 非洲）排除特定地區，快速縮小搜尋結果。"
+      },
+      {
+        id: 39, type: "tf", code: "[CH06P.181] 0037",
+        prompt: "您負責處理不愉快及憤怒的客戶在線上評論的留言，因此，您需要根據目標客戶決定如何自訂訊息在下列各項自訂訊息中，若為應該採用的自訂訊息，請選取 [ 正確 ]；如否，請選取 [ 錯誤 ]",
+        statement: "為客戶提出的問題提供解決方案",
+        answer: "O",
+        explanation: "面對不滿的客戶時，誠懇回應並提供具體解決方案是專業客服的核心做法。"
+      },
+      {
+        id: 40, type: "tf", code: "[CH08P.234] 0060",
+        prompt: "對於下列驗證方法，如果屬於多重要素發證，請選取 [ 是 ]；如果不是，請選取 [ 否 ]",
+        statement: "信用卡背面的安全性驗證碼",
+        answer: "O",
+        explanation: "信用卡背面的安全碼（CVV/CVC）代表實體持有該卡片才能得知的資訊，在此題庫分類中屬於多重要素驗證的一種驗證機制。"
+      },
+      {
+        id: 41, type: "tf", code: "[CH07P.202] 0048",
+        prompt: "您是專案小組的成員之一您需要對小組提出建設性的貢獻對於下列每一項敘述，如果該敘述可讓您提出建設性的貢獻，請選取 [ 正確 ]；如果不能，請選取 [ 錯誤 ]",
+        statement: "了解您的工作成果、決定和努力對小組沒有任何影響",
+        answer: "X",
+        explanation: "團隊中每位成員的努力與決定都會影響專案成敗，認為自己「沒有影響」是消極且錯誤的心態。"
+      },
+      {
+        id: 42, type: "tf", code: "[CH03P.84] 0008",
+        prompt: "您需要充分保護線上隱私權針對下列每個動作，如果該動作有助於保護線上隱私權，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "使用瀏覽器後清除 Cookie",
+        answer: "O",
+        explanation: "清除 Cookie 可移除網站留下的追蹤紀錄與登入工作階段資訊，有助於保護線上隱私。"
+      },
+      {
+        id: 43, type: "tf", code: "[CH04P.112] 0025",
+        prompt: "對於下列每個搜尋主題，如果布林值搜尋有助於更快找到相同結果，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "南半球的大象",
+        answer: "O",
+        explanation: "可使用布林運算子 AND（例如：大象 AND 南半球）結合兩個條件，精準找出相關結果。"
+      },
+      {
+        id: 44, type: "tf", code: "[CH08P.232] 0055",
+        prompt: "電子廢棄物 ( 電子垃圾 ) 是指捨棄、捐贈或交付給回收商之使用過的電子產品對於下列每一項有關電子垃圾的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "逾 60% 的電子垃圾已被回收",
+        answer: "X",
+        explanation: "全球電子垃圾的正式回收率其實相當低（遠低於 60%，多數研究指出僅約 20% 左右），因此該敘述錯誤。"
+      },
+      {
+        id: 45, type: "tf", code: "[CH06P.181] 0039",
+        prompt: "您負責處理不愉快及憤怒的客戶在線上評論的留言，因此，您需要根據目標客戶決定如何自訂訊息在下列各項自訂訊息中，若為應該採用的自訂訊息，請選取 [ 正確 ]；如否，請選取 [ 錯誤 ]",
+        statement: "告知不滿意的客戶，仍有許多其他客戶對您們公司給予正面評價",
+        answer: "X",
+        explanation: "拿其他好評反駁不滿意的客戶會顯得傲慢且缺乏同理心，只會激怒對方。"
+      },
+      {
+        id: 46, type: "tf", code: "[CH07P.203] 0054",
+        prompt: "您的小組正在線上進行專案作業您希望小組能夠順利完成專案在下列各項敘述中，對於使線上小組順利運行的相關策略，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "建立所有小組成員都可以存取的中央檔案儲存位置",
+        answer: "O",
+        explanation: "建立統一的雲端共用資料夾作為中央檔案儲存區，可確保團隊成員隨時取得最新版本檔案。"
+      },
+      {
+        id: 47, type: "tf", code: "[CH05P.158] 0031",
+        prompt: "您正在為網站上的影像新增替代文字在下列各類資訊中，若該資訊為替代文字的必要資訊，請選取 [ 是 ]；若非必要資訊，請選取 [ 否 ]",
+        statement: "影像的簡短描述",
+        answer: "O",
+        explanation: "替代文字（Alt Text）的核心目的就是提供影像視覺內容的簡短、精確文字描述。"
+      },
+      {
+        id: 48, type: "tf", code: "[CH03P.82] 0002",
+        prompt: "您必須讓自己的數位公民素養保有最新知識對於下列每一項要素，如果應定期檢閱，請選取 [ 是 ]；如果不需要定期檢閱，請選取 [ 否 ]",
+        statement: "數位禮儀標準",
+        answer: "O",
+        explanation: "隨著通訊工具與線上協作方式演進，定期檢閱數位禮儀規範有助於維持良好的線上互動素養。"
+      },
+      {
+        id: 49, type: "tf", code: "[CH03P.88] 0021",
+        prompt: "您發現同學在社群媒體上張貼某些可疑的內容對於下列每種內容類型，如果應向執法人員回報，請選取 [ 是 ]；如果不應回報，請選取 [ 否 ]",
+        statement: "同學在更衣室換衣服的照片",
+        answer: "O",
+        explanation: "偷拍並散布他人更衣私密照片嚴重侵犯隱私並涉及犯罪（尤其涉及未成年人更屬重罪），必須立即向執法人員回報。"
+      },
+      {
+        id: 50, type: "tf", code: "[CH08P.232] 0058",
+        prompt: "電子廢棄物 ( 電子垃圾 ) 是指捨棄、捐贈或交付給回收商之使用過的電子產品對於下列每一項有關電子垃圾的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "電子垃圾包含鉛和水銀等有毒物質，若滲入地下水會危害人類",
+        answer: "O",
+        explanation: "電子產品含有鉛、汞（水銀）、鎘等重金屬有毒物質，若未妥善回收而掩埋，滲入土壤與地下水將嚴重危害環境與人體健康。"
+      },
+      {
+        id: 51, type: "tf", code: "[CH05P.161] 0033",
+        prompt: "您在公司網站上張貼影片，網站使用者抱怨載入影片需花費很長的時間，因此您需要將影片載入時間縮短對於下列每個動作，如果該動作可讓影片更快載入，請選取 [ 是 ]；如果無法，請選取 [ 否 ]",
+        statement: "增加影片位元速率",
+        answer: "X",
+        explanation: "增加位元速率（Bitrate）會讓影片檔案變大、頻寬需求變高，反而導致載入更慢。"
+      },
+      {
+        id: 52, type: "tf", code: "[CH06P.183] 0041",
+        prompt: "對於下列各項與客戶及同事進行數位通訊的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "使用項目符或清單來整理訊息詳細資料",
+        answer: "O",
+        explanation: "使用項目符號或編號清單條列重點，可大幅提升商業郵件與訊息的可讀性與清晰度。"
+      },
+      {
+        id: 53, type: "tf", code: "[CH04P.112] 0023",
+        prompt: "對於下列每個搜尋主題，如果布林值搜尋有助於更快找到相同結果，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "關於斑馬的一般資訊",
+        answer: "X",
+        explanation: "尋找單一主題的一般性資訊直接輸入關鍵字即可，不需要使用複雜的布林運算子。"
+      },
+      {
+        id: 54, type: "tf", code: "[CH05P.147] 0029",
+        prompt: "您正在建立一個無障礙網站，因此，需要找出視障人士也能夠使用該網站的最佳做法在下列各項動作中，若為最佳做法，請選取 [ 是 ]；若非最佳做法，請選取 [ 否 ]",
+        statement: "使用單色色彩配置",
+        answer: "O",
+        explanation: "在無障礙設計原則中，簡潔且具有足夠明暗對比的單色系配置可避免色盲或視覺障礙者因複雜色彩產生辨識混淆。"
+      },
+      {
+        id: 55, type: "tf", code: "[CH08P.235] 0066",
+        prompt: "對於下列每一項有關技術導向自動化的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "包含可預測環境中實體作業的活動會比其他活動更有可能自動化",
+        answer: "O",
+        explanation: "在可預測環境中的規律性實體操作（如工廠裝配線、倉儲搬運）最容易透過機器人與自動化設備取代。"
+      },
+      {
+        id: 56, type: "tf", code: "[CH05P.147] 0028",
+        prompt: "您正在建立一個無障礙網站，因此，需要找出視障人士也能夠使用該網站的最佳做法在下列各項動作中，若為最佳做法，請選取 [ 是 ]；若非最佳做法，請選取 [ 否 ]",
+        statement: "使用色彩來傳遞資訊",
+        answer: "X",
+        explanation: "不可「僅用色彩」來傳遞重要資訊（例如只用紅字表示錯誤），因為色盲或使用螢幕閱讀器的視障者無法辨識顏色差異。"
+      },
+      {
+        id: 57, type: "tf", code: "[CH08P.232] 0057",
+        prompt: "電子廢棄物 ( 電子垃圾 ) 是指捨棄、捐贈或交付給回收商之使用過的電子產品對於下列每一項有關電子垃圾的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "電子垃圾包含金和銀等貴金屬，可回收再利用",
+        answer: "O",
+        explanation: "電路板與電子元件中含有金、銀、銅、鈀等貴金屬，透過專業回收（城市採礦）可提煉再利用。"
+      },
+      {
+        id: 58, type: "tf", code: "[CH03P.84] 0007",
+        prompt: "您需要充分保護線上隱私權針對下列每個動作，如果該動作有助於保護線上隱私權，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "保持登入網站狀態",
+        answer: "X",
+        explanation: "在未使用的情況下長期保持登入狀態（尤其在共用裝置上），容易讓他人存取您的帳戶與隱私資料。"
+      },
+      {
+        id: 59, type: "tf", code: "[CH03P.85] 0012",
+        prompt: "您白天在建築設計公司工作，晚上參加社區大學的設計課程您擁有公司與學校所提供的電子郵件帳戶，個人電子郵件則是使用 Gmail 帳戶您需要傳送內含私人資訊的電子郵件訊息，但不要雇主或學校使用該訊息請針對下列每項敘述，如果雇主或學校可使用該訊息，請選取 [ 是 ]；如果不可使用，請選取 [ 否 ]",
+        statement: "在公司電腦上，使用公司帳戶發送電子郵件",
+        answer: "O",
+        explanation: "在公司電腦上使用公司信箱發送的郵件完全屬於公司系統紀錄，雇主可以檢視與使用該訊息。"
+      },
+      {
+        id: 60, type: "tf", code: "[CH06P.181] 0038",
+        prompt: "您負責處理不愉快及憤怒的客戶在線上評論的留言，因此，您需要根據目標客戶決定如何自訂訊息在下列各項自訂訊息中，若為應該採用的自訂訊息，請選取 [ 正確 ]；如否，請選取 [ 錯誤 ]",
+        statement: "在客戶投訴合理的情況下才道歉",
+        answer: "X",
+        explanation: "即使客戶誤解或投訴未必完全合理，專業客服仍應先對客戶的不愉快體驗表達歉意與同理心，以緩和情緒。"
+      },
+      {
+        id: 61, type: "tf", code: "[CH03P.83] 0006",
+        prompt: "您需要妥善保護自己的個人識別資訊 (PII)請針對下列每項敘述選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "永久關閉線上帳戶會從網站主機伺服器刪除您的 PII",
+        answer: "X",
+        explanation: "即使關閉線上帳戶，基於法規遵循、備份或資料保留政策，網站伺服器仍可能留存部分歷史資料，並非保證立即完全抹除。"
+      },
+      {
+        id: 62, type: "tf", code: "[CH07P.203] 0053",
+        prompt: "您的小組正在線上進行專案作業您希望小組能夠順利完成專案在下列各項敘述中，對於使線上小組順利運行的相關策略，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "建立小組討論板，以便進行與專案相關的溝通",
+        answer: "O",
+        explanation: "設立專屬的小組討論板能讓議題集中、紀錄留存，方便成員隨時追蹤討論進度。"
+      },
+      {
+        id: 63, type: "tf", code: "[CH06P.184] 0043",
+        prompt: "您是某個學生小組的成員，該小組每天早晨都會舉行視訊會議有位小組成員在整場視訊會議中不發一語這名靦腆的小組成員不但成績優秀，而且擁有傑出的技術技能對於下列每一項有關如何與害羞內向小組成員互動的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "在小組通訊方案中包含電子郵件和傳訊工具",
+        answer: "O",
+        explanation: "提供文字傳訊或電子郵件等非即時口語管道，能讓不擅長在視訊會議中即時發言的內向成員更自在地表達想法。"
+      },
+      {
+        id: 64, type: "tf", code: "[CH09P.248] 0069",
+        prompt: "正在撰寫研究論文的您，需要將參考文獻加入至作品對於下列每一種情境，如果您必須加入參考文獻，請選取 [ 是 ]；如果不需要，請選取 [ 否 ]",
+        statement: "您複製了某個網頁的段落",
+        answer: "O",
+        explanation: "直接複製網頁文字段落必須加上引號並標明參考文獻來源。"
+      },
+      {
+        id: 65, type: "tf", code: "[CH08P.234] 0059",
+        prompt: "對於下列驗證方法，如果屬於多重要素發證，請選取 [ 是 ]；如果不是，請選取 [ 否 ]",
+        statement: "生物特徵辨識資料，例如您的指紋",
+        answer: "O",
+        explanation: "指紋、臉部辨識等生物特徵屬於「您本身的生理特徵（固有因素）」，是典型的多重要素驗證方法。"
+      },
+      {
+        id: 66, type: "tf", code: "[CH09P.248] 0067",
+        prompt: "正在撰寫研究論文的您，需要將參考文獻加入至作品對於下列每一種情境，如果您必須加入參考文獻，請選取 [ 是 ]；如果不需要，請選取 [ 否 ]",
+        statement: "您使用了某篇新聞報導的構想",
+        answer: "O",
+        explanation: "引用或借用新聞報導中的核心構想、數據或觀點，也必須在論文中註明出處與參考文獻。"
+      },
+      {
+        id: 67, type: "tf", code: "[CH03P.82] 0001",
+        prompt: "您必須讓自己的數位公民素養保有最新知識對於下列每一項要素，如果應定期檢閱，請選取 [ 是 ]；如果不需要定期檢閱，請選取 [ 否 ]",
+        statement: "著作權法",
+        answer: "O",
+        explanation: "數位內容與著作權相關法規會隨科技發展修訂，定期檢閱可避免無意間侵權。"
+      },
+      {
+        id: 68, type: "tf", code: "[CH04P.112] 0024",
+        prompt: "對於下列每個搜尋主題，如果布林值搜尋有助於更快找到相同結果，請選取 [ 是 ]；如果沒有幫助，請選取 [ 否 ]",
+        statement: "特定作者的特定引述",
+        answer: "O",
+        explanation: "可使用引號精確比對引述句子並搭配 AND 結合特定作者姓名，大幅加速找到目標結果。"
+      },
+      {
+        id: 69, type: "tf", code: "[CH08P.235] 0065",
+        prompt: "對於下列每一項有關技術導向自動化的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "包含社會互動的活動會比其他活動更有可能自動化",
+        answer: "X",
+        explanation: "需要高度人際溝通、同理心與複雜社會互動的工作，目前最「不容易」被自動化取代。"
+      },
+      {
+        id: 70, type: "tf", code: "[CH06P.183] 0042",
+        prompt: "對於下列各項與客戶及同事進行數位通訊的敘述，請選取 [ 正確 ] 或 [ 錯誤 ]",
+        statement: "在所有訊息中使用縮略字與縮寫使其簡短",
+        answer: "X",
+        explanation: "過度使用網路縮略字或非正式縮寫會顯得不專業，甚至造成客戶或跨部門同事理解困難。"
+      },
+
+      // ==================== 第二部分｜單選題（第 71–113 題） ====================
+      {
+        id: 71, type: "single", code: "[CH02P.58] 0004",
+        prompt: "您正在 Windows 10 電腦上使用 Microsoft Word 撰寫公司的報告 由於公司名稱ABusiness 的開頭是兩個大寫字母，所以您每次輸入公司名稱時，軟體都會校正大寫字母請問您可以在下列哪一項喜好設定中變更這項校正設定？",
+        options: [
+          { key: "1", text: "[ 自動校正選項 ] 設定" },
+          { key: "2", text: "[Office 語言喜好設定 ]" },
+          { key: "3", text: "電腦作業系統喜好設定" },
+          { key: "4", text: "[ 文法和修飾 ] 設定" }
+        ],
+        answer: "1",
+        explanation: "Word 預設會自動修正「前兩個字母大寫」的單字，可在 [檔案] > [選項] > [校訂] > [自動校正選項] 中取消勾選或新增例外清單。"
+      },
+      {
+        id: 72, type: "single", code: "[CH05P.152] 0023",
+        isVisualStructured: true,
+        prompt: "您正在建立網站的內容，並且需要遵循無障礙標準。請從每個下拉式清單中選取正確的選項以完成句子：",
+        visualHtml: `
+          <div class="card border-info-subtle bg-light">
+            <div class="card-header bg-info-subtle fw-bold text-dark">
+              <i class="bi bi-ui-checks-grid me-1"></i>無障礙網頁字型與色彩下拉選單題目結構
+            </div>
+            <div class="card-body small">
+              <ul class="mb-0 lh-lg">
+                <li>建議使用的字型樣式為：<strong>[ 粗體 / 無襯線字型 / 有襯線字型 / 大寫 ]</strong>。</li>
+                <li>建議為網站內文使用的最小字型大小為：<strong>[ 11 點(15px) / 12 點(16px) / 14 點(19px) / 16 點(22px) ]</strong>。</li>
+                <li>您應該在字型與背景之間使用：<strong>[ 高對比 / 低對比 / 相似性色彩 ]</strong>。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "字型樣式：無襯線字型 ｜ 最小字型大小：16 點，22 個像素 ｜ 色彩對比：高對比色彩" },
+          { key: "2", text: "字型樣式：粗體 ｜ 最小字型大小：11 點，15 個像素 ｜ 色彩對比：高對比" },
+          { key: "3", text: "字型樣式：有襯線字型 ｜ 最小字型大小：14 點，19 個像素 ｜ 色彩對比：低對比" },
+          { key: "4", text: "字型樣式：大寫 ｜ 最小字型大小：12 點，16 個像素 ｜ 色彩對比：高對比色彩" }
+        ],
+        answer: "1",
+        explanation: "遵循網站無障礙標準時，螢幕閱讀器與低視力者最適合閱讀「無襯線字型」（線條簡潔無裝飾）、內文最小建議「16 點（22 像素）」，並搭配「高對比色彩」。"
+      },
+      {
+        id: 73, type: "single", code: "[CH05P.160] 0031",
+        isVisualStructured: true,
+        prompt: "您正在建立流程圖，請將左側每項符號的描述與右側相對應的符號進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table align-middle">
+              <thead>
+                <tr>
+                  <th style="width: 35%;">流程圖符號圖形</th>
+                  <th>符號名稱與標準定義</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge bg-secondary">符號 A</span> <strong>◆ 菱形 (Diamond)</strong></td>
+                  <td>分支判斷點（Yes/No 或多路徑條件判斷）</td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-secondary">符號 B</span> <strong>▱ 平行四邊形 (Parallelogram)</strong></td>
+                  <td>資料輸入或輸出（Input / Output）</td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-secondary">符號 C</span> <strong>⬭ 圓角矩形 / 膠囊形 (Terminator)</strong></td>
+                  <td>流程的開始或結束</td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-secondary">符號 D</span> <strong>⫐ 半圓頭矩形 / D形 (Delay)</strong></td>
+                  <td>過程中的等待或延遲</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "◆菱形＝決策（兩個或以上路徑間的決策點）｜ ▱平行四邊形＝資料（任何類型的資料）｜ ⬭圓角矩形＝起始點（過程的開頭或結尾）｜ ⫐D形＝延遲（過程延遲）" },
+          { key: "2", text: "◆菱形＝資料 ｜ ▱平行四邊形＝決策 ｜ ⬭圓角矩形＝起始點 ｜ ⫐D形＝延遲" },
+          { key: "3", text: "◆菱形＝決策 ｜ ▱平行四邊形＝資料 ｜ ⬭圓角矩形＝延遲 ｜ ⫐D形＝起始點" },
+          { key: "4", text: "◆菱形＝延遲 ｜ ▱平行四邊形＝資料 ｜ ⬭圓角矩形＝起始點 ｜ ⫐D形＝決策" }
+        ],
+        answer: "1",
+        explanation: "標準流程圖符號：菱形代表決策（Decision）、平行四邊形代表資料輸入輸出（Data）、圓角矩形代表起始/結束點（Terminator）、D形符號代表延遲（Delay）。"
+      },
+      {
+        id: 74, type: "single", code: "[CH09P.244] 0040",
+        prompt: "下列哪一個選項能協助我們用來確認網站上的資料是有可靠性的？",
+        options: [
+          { key: "1", text: "網站的網域名稱含有 .com" },
+          { key: "2", text: "網站的網址內含有 HTTPS" },
+          { key: "3", text: "網站內容詳細記載資料的來源" },
+          { key: "4", text: "網站由知名的代管公司負責管理" }
+        ],
+        answer: "3",
+        explanation: "HTTPS 僅代表連線加密，.com 任何人都可註冊；詳細記載引用出處與資料來源才是判斷資訊可信度的關鍵。"
+      },
+      {
+        id: 75, type: "single", code: "[CH09P.238] 0035",
+        prompt: "當我們在進行線上交易時，有什麼重要的指標，可以讓我們放心地將敏感資料傳送出去？",
+        options: [
+          { key: "1", text: "該網站的網址中包含了 \".com\"" },
+          { key: "2", text: "該網站的網址中包含了 \".org\"" },
+          { key: "3", text: "該網站中標示可以使用 Paypal 線上付款機制" },
+          { key: "4", text: "該網站的網址開頭為 \"https://\"" }
+        ],
+        answer: "4",
+        explanation: "網址以 https:// 開頭表示網站具備 SSL/TLS 加密憑證，傳輸過程中的敏感資料會經過加密保護。"
+      },
+      {
+        id: 76, type: "single", code: "[CH02P.59] 0005",
+        prompt: "下列哪一個檔案大小最大？",
+        options: [
+          { key: "1", text: "2 TB" },
+          { key: "2", text: "16 GB" },
+          { key: "3", text: "1.44 MB" },
+          { key: "4", text: "3 PB" }
+        ],
+        answer: "4",
+        explanation: "資料容量單位由小到大為：MB < GB < TB < PB（1 PB = 1024 TB），因此 3 PB 最大。"
+      },
+      {
+        id: 77, type: "single", code: "[CH05P.150] 0021",
+        isVisualStructured: true,
+        prompt: "請將每個通訊目標與對應的數位媒體類型進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>通訊目標（左側項目）</th><th>可選數位媒體類型（右側項目）</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>目標 1：創作人們可隨時隨地收聽的課程</td><td rowspan="3" class="align-middle bg-light"><strong>音訊</strong> ／ <strong>影片</strong> ／ <strong>社群媒體</strong></td></tr>
+                <tr><td>目標 2：對學校的舞蹈社團示範全新編舞</td></tr>
+                <tr><td>目標 3：公開擁戴您喜愛的產品</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "隨時隨地收聽的課程 → 音訊 ｜ 示範全新編舞 → 影片 ｜ 公開擁戴喜愛的產品 → 社群媒體" },
+          { key: "2", text: "隨時隨地收聽的課程 → 影片 ｜ 示範全新編舞 → 音訊 ｜ 公開擁戴喜愛的產品 → 社群媒體" },
+          { key: "3", text: "隨時隨地收聽的課程 → 音訊 ｜ 示範全新編舞 → 社群媒體 ｜ 公開擁戴喜愛的產品 → 影片" },
+          { key: "4", text: "隨時隨地收聽的課程 → 社群媒體 ｜ 示範全新編舞 → 影片 ｜ 公開擁戴喜愛的產品 → 音訊" }
+        ],
+        answer: "1",
+        explanation: "收聽課程適合「音訊（Podcast）」；舞蹈動作示範需要動態畫面適合「影片」；公開分享推薦產品適合「社群媒體」。"
+      },
+      {
+        id: 78, type: "single", code: "[CH05P.150] 0020",
+        prompt: "您購買軟體程式來完成特定專案完成專案後，朋友詢問可否借用這套軟體程式現在您需要確認這種使用軟體的方式是否合法請問您可以在哪裡找到此資訊？",
+        options: [
+          { key: "1", text: "存取控制清單 (ACL)" },
+          { key: "2", text: "使用者授權合約 (EULA)" },
+          { key: "3", text: "娛樂軟體分級委員會 (ESRB)" },
+          { key: "4", text: "內容管理系統 (CMMS)" }
+        ],
+        answer: "2",
+        explanation: "使用者授權合約（End-User License Agreement, EULA）明確規範了軟體的授權範圍、可安裝台數及是否允許轉讓借用。"
+      },
+      {
+        id: 79, type: "single", code: "[CH03P.86] 0014",
+        isVisualStructured: true,
+        prompt: "您有一位朋友正遭受霸凌，她應該向誰回報這項霸凌行為？請將每個相關單位與對應的行為進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>霸凌行為情境（作答區）</th><th>可選回報單位</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>情境 A：霸凌者威脅要傷害您朋友的身體。</td><td rowspan="3" class="align-middle bg-light"><strong>執法人員</strong> ／ <strong>學校教職員</strong> ／ <strong>社群媒體提供者</strong></td></tr>
+                <tr><td>情境 B：霸凌者在您朋友的體育課寄物櫃上，寫了社群媒體貼文的侮辱內容。</td></tr>
+                <tr><td>情境 C：霸凌者在遭駭的社群媒體帳戶上，對您朋友一連串的侮辱內容。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "威脅傷害身體 → 執法人員 ｜ 體育課寄物櫃寫侮辱內容 → 學校教職員 ｜ 遭駭社群媒體帳戶侮辱內容 → 社群媒體提供者" },
+          { key: "2", text: "威脅傷害身體 → 學校教職員 ｜ 體育課寄物櫃寫侮辱內容 → 執法人員 ｜ 遭駭社群媒體帳戶侮辱內容 → 社群媒體提供者" },
+          { key: "3", text: "威脅傷害身體 → 執法人員 ｜ 體育課寄物櫃寫侮辱內容 → 社群媒體提供者 ｜ 遭駭社群媒體帳戶侮辱內容 → 學校教職員" },
+          { key: "4", text: "威脅傷害身體 → 社群媒體提供者 ｜ 體育課寄物櫃寫侮辱內容 → 學校教職員 ｜ 遭駭社群媒體帳戶侮辱內容 → 執法人員" }
+        ],
+        answer: "1",
+        explanation: "人身安全暴力威脅應向「執法人員（警方）」報案；校園寄物櫃破壞/霸凌應向「學校教職員」回報；社群平台帳號遭駭與線上霸凌應向「社群媒體提供者」檢舉。"
+      },
+      {
+        id: 80, type: "single", code: "[CH05P.153] 0024",
+        isVisualStructured: true,
+        prompt: "請將每種內容與最適合呈現該內容的應用程式進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>內容類型描述</th><th>對應應用程式</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>內容 1：可使用公式操作的大型資料集。</td><td rowspan="3" class="align-middle bg-light"><strong>Microsoft Excel</strong> ／ <strong>Microsoft PowerPoint</strong> ／ <strong>Microsoft Word</strong></td></tr>
+                <tr><td>內容 2：可在無人操作系統的電腦上，自動播放多個主題的視覺簡報。</td></tr>
+                <tr><td>內容 3：可自動產生目錄與索引的多頁專案提案。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "公式操作大型資料集 → Microsoft Excel ｜ 自動播放視覺簡報 → Microsoft PowerPoint ｜ 自動產生目錄索引多頁提案 → Microsoft Word" },
+          { key: "2", text: "公式操作大型資料集 → Microsoft PowerPoint ｜ 自動播放視覺簡報 → Microsoft Excel ｜ 自動產生目錄索引多頁提案 → Microsoft Word" },
+          { key: "3", text: "公式操作大型資料集 → Microsoft Excel ｜ 自動播放視覺簡報 → Microsoft Word ｜ 自動產生目錄索引多頁提案 → Microsoft PowerPoint" },
+          { key: "4", text: "公式操作大型資料集 → Microsoft Word ｜ 自動播放視覺簡報 → Microsoft PowerPoint ｜ 自動產生目錄索引多頁提案 → Microsoft Excel" }
+        ],
+        answer: "1",
+        explanation: "Excel 擅長公式與大型數據運算；PowerPoint 擅長視覺簡報與自動輪播；Word 擅長多頁文件排版與自動目錄索引。"
+      },
+      {
+        id: 81, type: "single", code: "[CH05P.154] 0025",
+        prompt: "您在 Google 雲端硬碟中儲存及編輯檔案，並且已啟用雲端版本設定若您刪除檔案的即時版本，而未指定其產生號碼則會發生何種情況？",
+        options: [
+          { key: "1", text: "非目前版本的複本會取代即時版本，並收到新的產生號碼" },
+          { key: "2", text: "非目前版本會永久刪除" },
+          { key: "3", text: "即時版本會永久刪除" },
+          { key: "4", text: "即時版本會變為非目前版本，並保留相同的產生號碼" }
+        ],
+        answer: "3",
+        explanation: "在啟用物件版本控制的雲端儲存空間中，若未指定特定版本產生號碼而直接執行刪除，系統會刪除目前的即時版本（或標記為永久刪除該即時版本）。"
+      },
+      {
+        id: 82, type: "single", code: "[CH03P.81] 0012",
+        prompt: "您是成人足球聯盟的助理教練，收集每位球員的登記資訊後，您決定要建立球隊的聯絡人名單請問下列哪一項資訊未經球員同意不得共享？",
+        options: [
+          { key: "1", text: "居住城市" },
+          { key: "2", text: "球隊名稱與球員位置" },
+          { key: "3", text: "個人過敏原" },
+          { key: "4", text: "名字與姓氏" }
+        ],
+        answer: "3",
+        explanation: "「個人過敏原」屬於個人健康與醫療隱私資訊（敏感個資），未經當事人明確同意不得隨意公開共享。"
+      },
+      {
+        id: 83, type: "single", code: "[CH05P.149] 0019",
+        isVisualStructured: true,
+        prompt: "在下列各項敘述中，請選取該動作為「保護」智慧財產權，還是讓您的智慧財產權「陷入風險」：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>敘述項目</th><th>選項分類</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>(A) 註冊著作權、商標，以及專利。</td><td>[ 保護 / 陷入風險 ]</td></tr>
+                <tr><td>(B) 讓每位員工簽署保密合約。</td><td>[ 保護 / 陷入風險 ]</td></tr>
+                <tr><td>(C) 授權第三方無限制地使用您的產品。</td><td>[ 保護 / 陷入風險 ]</td></tr>
+                <tr><td>(D) 與各式各樣的人們討論您的想法，以判斷他們是否感興趣。</td><td>[ 保護 / 陷入風險 ]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "(A) 保護 ｜ (B) 保護 ｜ (C) 陷入風險 ｜ (D) 陷入風險" },
+          { key: "2", text: "(A) 保護 ｜ (B) 陷入風險 ｜ (C) 陷入風險 ｜ (D) 陷入風險" },
+          { key: "3", text: "(A) 陷入風險 ｜ (B) 保護 ｜ (C) 陷入風險 ｜ (D) 陷入風險" },
+          { key: "4", text: "(A) 陷入風險 ｜ (B) 陷入風險 ｜ (C) 保護 ｜ (D) 保護" }
+        ],
+        answer: "1",
+        explanation: "註冊智財權與簽署保密協議（NDA）能「保護」智慧財產權；無限制授權第三方或四處公開討論未受保護的創意則會讓智財權「陷入風險」。"
+      },
+      {
+        id: 84, type: "single", code: "[CH05P.151] 0022",
+        prompt: "您不能透過 Gmail 或 Yahoo 等標準電子郵件提供者傳送以下哪一種檔案？",
+        options: [
+          { key: "1", text: "每秒 30 個影格數且解析度為 1080p 的 GIF 格式動畫" },
+          { key: "2", text: "長度 5 分鐘的 MP3" },
+          { key: "3", text: "400 頁的純文字檔案" },
+          { key: "4", text: "長度 1 分鐘且解析度為 8K 的 AVI 格式影片" }
+        ],
+        answer: "4",
+        explanation: "標準電子郵件服務（如 Gmail/Yahoo）單封附件上限通常為 25MB，8K 解析度未高壓縮的 AVI 影片檔案極大（動輒數百 MB 至數 GB），無法直接作為郵件附件傳送。"
+      },
+      {
+        id: 85, type: "single", code: "[CH09P.240] 0037",
+        prompt: "當需要管理很多組密碼的時候，下列哪一種方式比較安全？",
+        options: [
+          { key: "1", text: "使用特殊的密碼管理器將密碼加密後放到網路上" },
+          { key: "2", text: "將這些密碼記錄在一張紙上，並將這張紙夾放在某一本書籍中" },
+          { key: "3", text: "將密碼設為比較容易記得 ( 如親人的名字 )，然後不給任何人知道" },
+          { key: "4", text: "使用一組全部人都能夠登入的帳號密碼，這樣就不需要把它們記錄下來了" }
+        ],
+        answer: "1",
+        explanation: "使用具備高強度加密的密碼管理器（Password Manager）可安全產生並儲存各網站獨立的複雜密碼，是最安全的管理方式。"
+      },
+      {
+        id: 86, type: "single", code: "[CH02P.61] 0008",
+        isVisualStructured: true,
+        prompt: "您需要對使用電腦與智慧型手機時遇到的問題進行疑難排解，請將每個疑難排解步驟與對應的問題進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>遇到的硬體/系統問題</th><th>可選疑難排解步驟</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>問題 1：處理專案時，電腦螢幕畫面卡住不動。</td><td rowspan="4" class="align-middle bg-light">• 檢查工作管理員以了解資源使用狀況<br>• 檢查網路連線<br>• 檢查應用程式權限<br>• 檢查磁碟機的磁頭是否耗損</td></tr>
+                <tr><td>問題 2：在網路上搜尋資訊時，網頁載入緩慢。</td></tr>
+                <tr><td>問題 3：智慧型手機發出相機的快門聲，但您並沒有在拍照。</td></tr>
+                <tr><td>問題 4：您在啟動電腦時聽到機殼裡發出有節奏的滴答聲。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "畫面卡住 → 檢查工作管理員 ｜ 網頁載入緩慢 → 檢查網路連線 ｜ 手機無故快門聲 → 檢查應用程式權限 ｜ 機殼有節奏滴答聲 → 檢查磁碟機磁頭是否耗損" },
+          { key: "2", text: "畫面卡住 → 檢查網路連線 ｜ 網頁載入緩慢 → 檢查工作管理員 ｜ 手機無故快門聲 → 檢查應用程式權限 ｜ 機殼有節奏滴答聲 → 檢查磁碟機磁頭是否耗損" },
+          { key: "3", text: "畫面卡住 → 檢查工作管理員 ｜ 網頁載入緩慢 → 檢查網路連線 ｜ 手機無故快門聲 → 檢查磁碟機磁頭是否耗損 ｜ 機殼有節奏滴答聲 → 檢查應用程式權限" },
+          { key: "4", text: "畫面卡住 → 檢查磁碟機磁頭是否耗損 ｜ 網頁載入緩慢 → 檢查網路連線 ｜ 手機無故快門聲 → 檢查應用程式權限 ｜ 機殼有節奏滴答聲 → 檢查工作管理員" }
+        ],
+        answer: "1",
+        explanation: "畫面卡頓看工作管理員（CPU/RAM佔用）；網頁慢查網路；手機背景偷拍照查 App 相機權限；硬碟發出規律滴答聲（Click of Death）是磁頭損壞徵兆。"
+      },
+      {
+        id: 87, type: "single", code: "[CH06P.181] 0032",
+        prompt: "您和同學一起完成小組專案，而且要在三天內完成自己負責的部分知道自己需要更多時間才能完成明天和同學有個線上會議請問您應該採取下列哪一項做法？說明您為何無法完成足夠的進度",
+        options: [
+          { key: "1", text: "告訴小組您的負擔過重" },
+          { key: "2", text: "等到您完成自己負責的專案內容後，再與小組溝通" },
+          { key: "3", text: "說明您已完成的部分，並尋求其他人的協助" },
+          { key: "4", text: "以上皆是" }
+        ],
+        answer: "3",
+        explanation: "團隊合作遇到進度瓶頸時，應及早誠實說明目前已完成的部分，並具體向組員尋求協助或重新協調分工。"
+      },
+      {
+        id: 88, type: "single", code: "[CH05P.159] 0030",
+        prompt: "下列哪一種情況為合法使用商業電影的案例？ ( 您非該電影的版權擁有者 )",
+        options: [
+          { key: "1", text: "張貼的網路評論中包含了該電影中三個靜止的畫面格您發布評論的網站，會為您帶來廣告收益" },
+          { key: "2", text: "您製作了電影的複本，並提供給朋友您的朋友同意在觀看後銷毀該複本" },
+          { key: "3", text: "您將電影發布於自己的網站上，並允許人們向您支付一次性的觀看費用" },
+          { key: "4", text: "您在屋內的一側放映電影，並邀請鄰居免費一起觀看" }
+        ],
+        answer: "1",
+        explanation: "在影評或新聞報導中引用極少量靜止畫面格（僅三個畫面格）作為評論輔助，屬於著作權法中的「合理使用（Fair Use）」。"
+      },
+      {
+        id: 89, type: "single", code: "[CH02P.60] 0007",
+        prompt: "您需要為一台 Windows 10 系統的筆記型電腦尋找驅動程式，而且裝置管理員顯示有數個元件為「未知裝置」請問您應該採取下列哪一項做法？",
+        options: [
+          { key: "1", text: "使用機器的型號號碼，在筆記型電腦製造商的網站上找到驅動程式頁面" },
+          { key: "2", text: "從購買電腦的商店購買裝置驅動程式軟體" },
+          { key: "3", text: "重新啟動電並使用 Windows 10 修復工具" },
+          { key: "4", text: "從裝置管理員掃描是否有硬體變更" }
+        ],
+        answer: "1",
+        explanation: "最安全且正確的做法是根據筆電的準確型號，前往原廠製造商官方網站的支援頁面下載對應的裝置驅動程式。"
+      },
+      {
+        id: 90, type: "single", code: "[CH05P.148] 0018",
+        prompt: "您需要分析自然課用到的幾份數字資料表請問您應該使用下列哪個軟體應用程式？",
+        options: [
+          { key: "1", text: "Adobe InDesign" },
+          { key: "2", text: "Microsoft PowerPoint" },
+          { key: "3", text: "Google 試算表" },
+          { key: "4", text: "Intuit QuickBooks" }
+        ],
+        answer: "3",
+        explanation: "Google 試算表（Google Sheets）是專為處理、計算與分析數字資料表而設計的試算表應用程式。"
+      },
+      {
+        id: 91, type: "single", code: "[CH02P.57] 0002",
+        prompt: "您不滿意 Google Chrome 自訂安裝所做的某些變更您只需要使用顯示在啟功能表上的一個命令，即可將 Google Chrome 恢復為預設狀態請問您應該選取下列哪個命令？",
+        options: [
+          { key: "1", text: "[ 你與 Google]" },
+          { key: "2", text: "[ 外觀 ]" },
+          { key: "3", text: "[ 預設瀏覽 ]" },
+          { key: "4", text: "[ 重設與清理 ]" }
+        ],
+        answer: "4",
+        explanation: "在 Chrome 設定左側選單的進階項目中，選擇「重設與清理」即可將設定還原為原始預設值。"
+      },
+      {
+        id: 92, type: "single", code: "[CH04P.109] 0015",
+        isVisualStructured: true,
+        prompt: "您正在進行線上研究，何時應使用布林值搜尋？請選擇一個正確的值以完成句子：",
+        visualHtml: `
+          <div class="card border-primary-subtle bg-light">
+            <div class="card-body small lh-lg">
+              <ul class="mb-0">
+                <li>為 <strong>[ 縮小 / 擴大 ]</strong> 搜尋結果而 <strong>[ 排除文字 / 合併搜尋字詞 / 包含多個搜尋替代字詞 ]</strong> 使用 <strong>AND</strong> 運算子</li>
+                <li>為 <strong>[ 縮小 / 擴大 ]</strong> 搜尋結果而 <strong>[ 排除文字 / 合併搜尋字詞 / 包含多個搜尋替代字詞 ]</strong> 使用 <strong>OR</strong> 運算子</li>
+                <li>為 <strong>[ 縮小 / 擴大 ]</strong> 搜尋結果而 <strong>[ 排除文字 / 合併搜尋字詞 / 包含多個搜尋替代字詞 ]</strong> 使用 <strong>NOT</strong> 運算子</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "AND：縮小＋合併搜尋字詞 ｜ OR：擴大＋包含多個搜尋替代字詞 ｜ NOT：縮小＋排除文字" },
+          { key: "2", text: "AND：縮小＋合併搜尋字詞 ｜ OR：縮小＋包含多個搜尋替代字詞 ｜ NOT：擴大＋排除文字" },
+          { key: "3", text: "AND：擴大＋合併搜尋字詞 ｜ OR：縮小＋包含多個搜尋替代字詞 ｜ NOT：縮小＋排除文字" },
+          { key: "4", text: "AND：縮小＋排除文字 ｜ OR：擴大＋包含多個搜尋替代字詞 ｜ NOT：縮小＋合併搜尋字詞" }
+        ],
+        answer: "1",
+        explanation: "AND 交集會「縮小」結果並「合併搜尋字詞」；OR 聯集會「擴大」結果以「包含多個替代字詞」；NOT 差集會「縮小」結果以「排除特定文字」。"
+      },
+      {
+        id: 93, type: "single", code: "[CH08P.233] 0033",
+        prompt: "您打算出售自己的電腦，所以除了硬碟中的個人檔案，然後清空了資源回收筒或垃圾桶請問硬碟中還留存哪些資料？",
+        options: [
+          { key: "1", text: "全都在，硬碟中的檔案參考仍然保留，但仍保留檔案資料" },
+          { key: "2", text: "硬碟中的檔案參考已刪除，但仍保留檔案資料" },
+          { key: "3", text: "硬碟中的檔案參考仍然保留，檔案資料已全部移除" },
+          { key: "4", text: "什麼都沒有了，硬碟中的檔案參考和檔案資料皆已刪除" }
+        ],
+        answer: "2",
+        explanation: "清空資源回收筒僅會刪除作業系統檔案系統中的「檔案指標/參考（File Reference）」，並將該磁區標記為可覆寫；在被新資料覆寫前，實際的原始檔案資料仍留存在硬碟上（可透過資料救援軟體還原）。"
+      },
+      {
+        id: 94, type: "single", code: "[CH08P.236] 0034",
+        isVisualStructured: true,
+        prompt: "請從每個下拉式清單中選取正確的選項以完成句子（多重要素驗證三大類因素）：",
+        visualHtml: `
+          <div class="card border-secondary-subtle bg-light">
+            <div class="card-body small lh-lg">
+              <div><strong>A.</strong> 指紋和臉部辨識是 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 驗證因素範例。</div>
+              <div><strong>B.</strong> 智慧型手機和員工識別卡是 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 驗證因素範例。</div>
+              <div><strong>C.</strong> 密碼和個人識別碼 (PIN) 是 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 驗證因素範例。</div>
+            </div>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "A. 生物特徵辨識 ｜ B. 實體驗證因素 ｜ C. 邏輯驗證因素" },
+          { key: "2", text: "A. 生物特徵辨識 ｜ B. 生物特徵辨識 ｜ C. 生物特徵辨識" },
+          { key: "3", text: "A. 邏輯驗證因素 ｜ B. 邏輯驗證因素 ｜ C. 邏輯驗證因素" },
+          { key: "4", text: "A. 實體驗證因素 ｜ B. 實體驗證因素 ｜ C. 實體驗證因素" }
+        ],
+        answer: "1",
+        explanation: "指紋/臉部屬於「生物特徵辨識（固有因素）」；手機/識別卡屬於「實體驗證因素（持有物）」；密碼/PIN 碼屬於「邏輯驗證因素（知識因素）」。"
+      },
+      {
+        id: 95, type: "single", code: "[CH02P.62] 0009",
+        prompt: "您要在歷史課進行簡報，展示一連串的圖片及書面內容請問您應該使用下列哪個軟體應用程式？",
+        options: [
+          { key: "1", text: "Audacity" },
+          { key: "2", text: "Microsoft Excel" },
+          { key: "3", text: "Google 簡報" },
+          { key: "4", text: "Quicken" }
+        ],
+        answer: "3",
+        explanation: "Google 簡報（Google Slides）專用於製作與展示結合圖片與文字的投影片簡報。（Audacity 為音訊編輯、Excel 為試算表、Quicken 為個人理財）。"
+      },
+      {
+        id: 96, type: "single", code: "[CH09P.245] 0043",
+        prompt: "為什麼在傳送電子郵件時，需要使用密件副本 (BCC) 的功能，其主要目的為何？",
+        options: [
+          { key: "1", text: "傳送電子郵件時，寄件人的身份將可受到保密" },
+          { key: "2", text: "傳送電子郵件時，讓收件者無法看到寄件者的電子郵件地址及姓名" },
+          { key: "3", text: "當需要同時傳送一封電子郵件給很多位收件者時，要讓大家回覆給所有人時" },
+          { key: "4", text: "當需要同時傳送一封電子郵件給很多位收件者時，想要隱藏收件人的電子郵件地址和姓名時" }
+        ],
+        answer: "4",
+        explanation: "使用密件副本（BCC）寄送群發郵件時，每位收件者只會看到寄件人，而無法看到其他收件者的電子郵件地址，可保護收件人隱私。"
+      },
+      {
+        id: 97, type: "single", code: "[CH02P.57] 0001",
+        prompt: "筆記型電腦螢幕上顯示的影像與文字出現變形的情況，您需要解決這個問題請問您應該先採取下列哪一項做法？",
+        options: [
+          { key: "1", text: "下載電腦手冊" },
+          { key: "2", text: "致電技術支援人員" },
+          { key: "3", text: "連接外部螢幕" },
+          { key: "4", text: "檢查顯示器設定" }
+        ],
+        answer: "4",
+        explanation: "畫面比例拉伸或文字變形最常見的原因是螢幕解析度或縮放比例設定不正確，第一步應先檢查作業系統的「顯示器設定」。"
+      },
+      {
+        id: 98, type: "single", code: "[CH02P.60] 0006",
+        prompt: "這是您第一次使用某套新程式，現在您需要儲存工作內容根據軟體業界標準，請問您應該能在下列哪個功能表上找到「儲存」功能？",
+        options: [
+          { key: "1", text: "[ 檔案 ]" },
+          { key: "2", text: "[ 編輯 ]" },
+          { key: "3", text: "[ 共用 ]" },
+          { key: "4", text: "[ 檢視 ]" }
+        ],
+        answer: "1",
+        explanation: "依據軟體介面設計慣例，開啟、儲存、另存新檔、列印等檔案管理功能皆位於 [檔案 (File)] 功能表中。"
+      },
+      {
+        id: 99, type: "single", code: "[CH09P.243] 0039",
+        prompt: "下列哪一個選項較接近雲端硬碟的概念？",
+        options: [
+          { key: "1", text: "必須以無線連結的方式，連上伺服器存取資料" },
+          { key: "2", text: "屬於網際網路的一部分，但只能利用個人電腦來登入使用" },
+          { key: "3", text: "是一種網路上的伺服器，使用者可用來存放自己的資料或程式" },
+          { key: "4", text: "是在網路上提供的一種儲存資料的服務，而且該服務是由私人公司所管理" }
+        ],
+        answer: "3",
+        explanation: "雲端硬碟本質上是透過網際網路存取的遠端網路伺服器儲存空間，讓使用者存放、同步與分享個人檔案。"
+      },
+      {
+        id: 100, type: "single", code: "[CH05P.155] 0027",
+        prompt: "當您把一張從網頁存下來的點陣小圖放大之後，會發生下列哪種情形？",
+        options: [
+          { key: "1", text: "影像檔案大小減少" },
+          { key: "2", text: "影像較清晰" },
+          { key: "3", text: "影像解析度降低" },
+          { key: "4", text: "影像像素化" }
+        ],
+        answer: "4",
+        explanation: "點陣圖（Raster Image）由固定數量的像素組成，強制放大會使單一像素格被拉大，導致邊緣出現鋸齒狀的「影像像素化（馬賽克現象）」。"
+      },
+      {
+        id: 101, type: "single", code: "[CH05P.157] 0029",
+        prompt: "您從網際網路複製了一段 30 秒的影片段落，您不知道是誰製作了該影片下列哪一種情況並非合理使用該影片的案例？",
+        options: [
+          { key: "1", text: "您將該影片用於教學" },
+          { key: "2", text: "您創作了一個包含該影片的模仿作品" },
+          { key: "3", text: "你在新聞報導中使用該影片" },
+          { key: "4", text: "創作了一個包含該影片的政治廣告" }
+        ],
+        answer: "4",
+        explanation: "教學、評論/戲仿（Parody）、新聞報導通常符合合理使用範疇；未經授權將他人影片用於政治廣告宣傳則不屬於合理使用。"
+      },
+      {
+        id: 102, type: "single", code: "[CH04P.110] 0016",
+        isVisualStructured: true,
+        prompt: "您必須進行各種搜尋，請將下列每個搜尋主題與您需要執行的搜尋類型相互配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>搜尋主題</th><th>搜尋意圖類型</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>主題 1：人口統計資料</td><td rowspan="3" class="align-middle bg-light"><strong>資訊型 (Informational)</strong> ／ <strong>瀏覽型 (Navigational)</strong> ／ <strong>交易型 (Transactional)</strong></td></tr>
+                <tr><td>主題 2：特定網站</td></tr>
+                <tr><td>主題 3：購買軟體的協力廠商選項</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "資訊型 → 人口統計資料 ｜ 瀏覽型 → 特定網站 ｜ 交易型 → 購買軟體的協力廠商選項" },
+          { key: "2", text: "資訊型 → 特定網站 ｜ 瀏覽型 → 人口統計資料 ｜ 交易型 → 購買軟體的協力廠商選項" },
+          { key: "3", text: "資訊型 → 人口統計資料 ｜ 瀏覽型 → 購買軟體的協力廠商選項 ｜ 交易型 → 特定網站" },
+          { key: "4", text: "資訊型 → 購買軟體的協力廠商選項 ｜ 瀏覽型 → 特定網站 ｜ 交易型 → 人口統計資料" }
+        ],
+        answer: "1",
+        explanation: "查詢數據知識屬「資訊型搜尋」；尋找特定目標網站屬「瀏覽型搜尋」；比價與購買商品屬「交易型搜尋」。"
+      },
+      {
+        id: 103, type: "single", code: "[CH03P.83] 0013",
+        prompt: "您打算在資訊科技產業求職，所以需要掌握最新的數位科技潮流請問您應該採取下列哪一項做法？",
+        options: [
+          { key: "1", text: "每三年上一次新課程，更新自己的數位科技知識" },
+          { key: "2", text: "擔任志工，為當地學校製作每月電子報" },
+          { key: "3", text: "訂閱備受肯定的科技網站並閱讀通知" },
+          { key: "4", text: "針對你感興趣的新技術，每月提寫一篇部落格貼文" }
+        ],
+        answer: "3",
+        explanation: "科技產業變化極快，訂閱具公信力的專業科技媒體與新聞通知是掌握最新數位潮流最即時有效的方法。"
+      },
+      {
+        id: 104, type: "single", code: "[CH02P.63] 0010",
+        isVisualStructured: true,
+        prompt: "您要為英文課選擇一項研究課題，以展現您閱讀某本小說後的理解程度，請將每個軟體程式與適合的工作進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>軟體程式</th><th>對應工作項目</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Adobe Photoshop</strong></td><td rowspan="4" class="align-middle bg-light">• 為小說設計電影海報<br>• 錄製評論小說的播客 (Podcast)<br>• 校對討論小說的文章<br>• 與同學線上討論小說</td></tr>
+                <tr><td><strong>Audacity</strong></td></tr>
+                <tr><td><strong>Grammarly</strong></td></tr>
+                <tr><td><strong>Microsoft Teams</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "Photoshop → 設計電影海報 ｜ Audacity → 錄製評論播客 ｜ Grammarly → 校對討論文章 ｜ Microsoft Teams → 與同學線上討論" },
+          { key: "2", text: "Photoshop → 錄製評論播客 ｜ Audacity → 設計電影海報 ｜ Grammarly → 校對討論文章 ｜ Microsoft Teams → 與同學線上討論" },
+          { key: "3", text: "Photoshop → 設計電影海報 ｜ Audacity → 錄製評論播客 ｜ Grammarly → 與同學線上討論 ｜ Microsoft Teams → 校對討論文章" },
+          { key: "4", text: "Photoshop → 與同學線上討論 ｜ Audacity → 錄製評論播客 ｜ Grammarly → 校對討論文章 ｜ Microsoft Teams → 設計電影海報" }
+        ],
+        answer: "1",
+        explanation: "Photoshop 為影像設計軟體；Audacity 為錄音與音訊剪輯軟體；Grammarly 為英文文法拼字校對工具；Microsoft Teams 為線上視訊與團隊協作平台。"
+      },
+      {
+        id: 105, type: "single", code: "[CH02P.64] 0011",
+        isVisualStructured: true,
+        prompt: "您需要查明執行電腦的 Windows 版本，請問您應該在 [ Windows 設定 ] 視窗的哪一個區域執行此動作？",
+        visualHtml: `
+          <div class="card border-primary-subtle bg-light">
+            <div class="card-header bg-primary-subtle fw-bold text-dark">
+              <i class="bi bi-windows me-1"></i>Windows 設定主畫面圖示結構還原
+            </div>
+            <div class="card-body small">
+              <div class="row g-2 text-center">
+                <div class="col-6 col-md-3"><div class="p-2 border rounded bg-white"><strong>[系統]</strong><br><span class="text-muted">顯示器、音效、通知、電源、關於</span></div></div>
+                <div class="col-6 col-md-3"><div class="p-2 border rounded bg-white"><strong>[裝置]</strong><br><span class="text-muted">藍牙、印表機、滑鼠</span></div></div>
+                <div class="col-6 col-md-3"><div class="p-2 border rounded bg-white"><strong>[應用程式]</strong><br><span class="text-muted">解除安裝、預設值</span></div></div>
+                <div class="col-6 col-md-3"><div class="p-2 border rounded bg-white"><strong>[隱私權]</strong><br><span class="text-muted">位置、攝影機、麥克風</span></div></div>
+              </div>
+            </div>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "[ 系統 ]（進入「系統」>「關於」即可查看 Windows 規格與版本）" },
+          { key: "2", text: "[ 應用程式 ]" },
+          { key: "3", text: "[ 隱私權 ]" },
+          { key: "4", text: "[ 裝置 ]" }
+        ],
+        answer: "1",
+        explanation: "在 Windows 10/11 的 [設定] 中，點選「系統」並捲動至最下方的「關於」，即可檢視裝置規格與 Windows 版本號碼。"
+      },
+      {
+        id: 106, type: "single", code: "[CH05P.146] 0017",
+        prompt: "拍照前提高影像擷取解析度會有什麼效果？",
+        options: [
+          { key: "1", text: "檔案大小減少" },
+          { key: "2", text: "影像尺寸較小" },
+          { key: "3", text: "影像像素化" },
+          { key: "4", text: "影像品質改善" }
+        ],
+        answer: "4",
+        explanation: "提高拍照解析度代表影像包含更多像素細節，因此影像品質與清晰度會改善（同時檔案大小也會增加）。"
+      },
+      {
+        id: 107, type: "single", code: "[CH02P.58] 0003",
+        prompt: "您的 Windows 10 電腦已安裝 Microsoft Edge、Microsoft Internet Explorer， 以及Google Chrome每次您按一下電子郵件訊息中的網站連結時，就會在 Microsoft Edge開啟網站您想要改為在 Google Chrome 中開啟連結請問您可以在 Windows 10 哪個位置調整此設定？",
+        options: [
+          { key: "1", text: "通知" },
+          { key: "2", text: "工作管理員" },
+          { key: "3", text: "預設應用程式" },
+          { key: "4", text: "電子郵件隱私權設定" }
+        ],
+        answer: "3",
+        explanation: "在 Windows 設定 > [應用程式] > [預設應用程式] 中，可將「網頁瀏覽器」從 Microsoft Edge 更改為 Google Chrome。"
+      },
+      {
+        id: 108, type: "single", code: "[CH05P.155] 0026",
+        isVisualStructured: true,
+        prompt: "請將下列每種視覺表現方式的目標與能發揮其最大效果的視覺形式進行配對：",
+        visualHtml: `
+          <div class="table-responsive">
+            <table class="table table-bordered visual-table">
+              <thead>
+                <tr><th>視覺表現目標</th><th>可選圖表形式</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>目標 1：顯示一或多個資料數列在一段時間內的變更。</td><td rowspan="3" class="align-middle bg-light"><strong>折線圖</strong> ／ <strong>圓形圖</strong> ／ <strong>散佈圖</strong></td></tr>
+                <tr><td>目標 2：以繪圖方式，呈現小型資料集當中，部分對整體的關係。</td></tr>
+                <tr><td>目標 3：顯示大量資料之間的相互關聯性與發散性。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "1", text: "時間內變更趨勢 → 折線圖 ｜ 部分對整體關係 → 圓形圖 ｜ 大量資料關聯性與發散性 → 散佈圖" },
+          { key: "2", text: "時間內變更趨勢 → 圓形圖 ｜ 部分對整體關係 → 折線圖 ｜ 大量資料關聯性與發散性 → 散佈圖" },
+          { key: "3", text: "時間內變更趨勢 → 折線圖 ｜ 部分對整體關係 → 散佈圖 ｜ 大量資料關聯性與發散性 → 圓形圖" },
+          { key: "4", text: "時間內變更趨勢 → 散佈圖 ｜ 部分對整體關係 → 圓形圖 ｜ 大量資料關聯性與發散性 → 折線圖" }
+        ],
+        answer: "1",
+        explanation: "折線圖最適合呈現隨時間變化的趨勢；圓形圖（圓餅圖）適合呈現各部分佔整體的比例；散佈圖適合觀察大量變數之間的相關性與分布。"
+      },
+      {
+        id: 109, type: "single", code: "[CH09P.245] 0042",
+        prompt: "電子郵件在什麼情況下，需要使用「回覆所有人」的功能？",
+        options: [
+          { key: "1", text: "所有收件者都是認識的好朋友時" },
+          { key: "2", text: "需要向所有收件者告知目前的工作進度時" },
+          { key: "3", text: "永遠不需要，因為這是濫發電子郵件的行為" },
+          { key: "4", text: "確認郵件內的所有收件者，都需要目前所傳送出去的資料時" }
+        ],
+        answer: "4",
+        explanation: "只有在確認原信件中的每一位收件者都需要知道您的回覆內容時，才應使用「回覆所有人（Reply All）」，避免造成他人信箱干擾。"
+      },
+      {
+        id: 110, type: "single", code: "[CH09P.244] 0041",
+        prompt: "當瀏覽網頁時，若發現網頁上的資料是舊的還沒有更新的時候，應該使用下列何種方式來解決？",
+        options: [
+          { key: "1", text: "停用瀏覽器的 cookie 功能" },
+          { key: "2", text: "關閉瀏覽器再重新啟動一次" },
+          { key: "3", text: "將瀏覽的網頁加入到書籤內" },
+          { key: "4", text: "將瀏覽器的快取記憶體做清除的動作，然後再重新整理一次該網頁" }
+        ],
+        answer: "4",
+        explanation: "瀏覽器為了加快載入速度會將舊網頁暫存在快取（Cache）中，清除瀏覽器快取後重新整理（Ctrl+F5）即可強制從伺服器下載最新內容。"
+      },
+      {
+        id: 111, type: "single", code: "[CH05P.156] 0028",
+        prompt: "您經營了一家小型企業您和公司的員工將使用 Microsoft Office 的生產力軟體套件所以，您需要決定公司要安裝桌面版還是採用線上版的應用程式請問使用桌面應用程式而非雲端應用程式的優點為何？",
+        options: [
+          { key: "1", text: "前置成本較低" },
+          { key: "2", text: "軟體更新更頻繁" },
+          { key: "3", text: "軟體不需要網路連線" },
+          { key: "4", text: "軟體使用較少的硬碟儲存空間" }
+        ],
+        answer: "3",
+        explanation: "本機安裝的桌面應用程式（Desktop App）在沒有網際網路連線的離線環境下依然可以正常開啟與編輯文件。"
+      },
+      {
+        id: 112, type: "single", code: "[CH09P.241] 0038",
+        prompt: "下列關於雲端的定義何者正確？",
+        options: [
+          { key: "1", text: "又稱為電腦互聯網" },
+          { key: "2", text: "是一台不在家中的電腦" },
+          { key: "3", text: "是一種在網路上運行軟體的服務，並非在電腦上運行" },
+          { key: "4", text: "讓你能夠在硬碟中進行協同合作與共享檔案的地方" }
+        ],
+        answer: "3",
+        explanation: "雲端運算的核心概念是透過網際網路提供運算資源、儲存與軟體應用程式服務，無需完全依賴本地端電腦硬體執行。"
+      },
+      {
+        id: 113, type: "single", code: "[CH09P.238] 0036",
+        prompt: "下列哪一項網路類型，可以讓使用者透過網路以遠端的方式進行安全連線？",
+        options: [
+          { key: "1", text: "廣域網路 (WAN) 連結" },
+          { key: "2", text: "區域網路 (LAN) 連結" },
+          { key: "3", text: "虛擬私人網路 (VPN) 連結" },
+          { key: "4", text: "無線存取網路 (WAN)" }
+        ],
+        answer: "3",
+        explanation: "虛擬私人網路（VPN, Virtual Private Network）可在公用網際網路上建立加密通道，讓遠端使用者安全地存取內部網路資源。"
+      },
+
+      // ==================== 第三部分｜複選題（第 114–144 題） ====================
+      {
+        id: 114, type: "multi", code: "[CH05P.146] 0005", selectCount: 2,
+        prompt: "您正在準備一份簡報，內容關於您所在城市這些年來的人口增長情形您需要有效地表示人口隨時間增長請問哪兩種視覺表現方式類型最有效？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "地圖" },
+          { key: "2", text: "橫條圖" },
+          { key: "3", text: "折線圖" },
+          { key: "4", text: "圖形圖" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "3"],
+        explanation: "要呈現數值隨時間變化的增長趨勢，「折線圖」與「橫條圖（長條圖）」是最清楚且具比較性的視覺化圖表。"
+      },
+      {
+        id: 115, type: "multi", code: "[CH07P.204] 0017", selectCount: 3,
+        prompt: "您負責在數位設計課程中，領導一個專案小組您和小組成員將為當地的企業執行一項設計專案於是，安排一場線上會議，與企業主討論該項專案，而且，你需要確保企業主離開會議時充滿信心，相信您的小組可以成功完成該項專案您應該採取下列哪三個動作？ ( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "以輕鬆開道的態度讓客戶放鬆，打開話匣子展開討論" },
+          { key: "2", text: "在客戶表達意見後，重述他們所說的內容" },
+          { key: "3", text: "包括就將要使用的設計應用程式進行長時間的討論" },
+          { key: "4", text: "與客戶討論在專案進行期間使用何種數位通訊方式聯絡" },
+          { key: "5", text: "告訴客戶您會用電子郵件寄送包含截止日期的提案草稿" },
+          { key: "6", text: "討論您在數位設計領域的職涯目標" }
+        ],
+        answer: ["2", "4", "5"],
+        explanation: "重述客戶需求確認理解一致（積極傾聽）、確立專案期間溝通管道、承諾寄送含明確時程的提案草稿，這三項都能展現專業度並建立客戶信心。"
+      },
+      {
+        id: 116, type: "multi", code: "[CH09P.241] 0024", selectCount: 2,
+        prompt: "下列哪兩項是將家用無線網路 (Wi-Fi) 加密的最主要原因？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "可以讓網路覆蓋的範圍更加擴大" },
+          { key: "2", text: "可以讓網路的頻寬明顯的增加" },
+          { key: "3", text: "能夠在進行資料傳輸時將資料加密傳送" },
+          { key: "4", text: "控制未經授權的人來使用自己的家用無線網路 (WiFi)" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["3", "4"],
+        explanation: "Wi-Fi 加密（如 WPA2/WPA3）的主要目的是保護無線傳輸的資料不被竊聽，並透過密碼驗證防止陌生人蹭網。"
+      },
+      {
+        id: 117, type: "multi", code: "[CH05P.154] 0007", selectCount: 2,
+        prompt: "您需要設計一個能夠實現下列目標的網站：讓學生在無法到課時能夠輕鬆地回報讓學生能夠告知其缺席原因讓網際網路連線速度較慢的學生也能夠快速載入這個網站必須在兩週內準備就緒請問下列哪兩項準則為網站的設計限制？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "該網站必須能夠快速載入" },
+          { key: "2", text: "該網站必須能夠方便使用" },
+          { key: "3", text: "該網站必須讓學生能夠告知其缺席原因" },
+          { key: "4", text: "該網站必須在兩週內完成" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "4"],
+        explanation: "「功能需求」是網站要做的事（回報缺席與原因）；「設計限制（Constraints）」則是技術效能與專案時程上的限制條件（低網速下必須快速載入、兩週內必須完成）。"
+      },
+      {
+        id: 118, type: "multi", code: "[CH06P.182] 0012", selectCount: 2,
+        prompt: "你是一名小組負責人，小組成員正在進行線上會議因此，您需要在線上會議期間，建立小組成員之間的信任與溝通請問您應該採取下列哪兩個動作？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "每次在每位小組成員簽到後，才開始會議" },
+          { key: "2", text: "每次要求其他小組成員協助會議的部分段落" },
+          { key: "3", text: "隱瞞所有弱點或知識不足，以贏得尊重" },
+          { key: "4", text: "不使用議程，使小組討論具有自發性" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "確保全員到齊簽到再開始會議展現尊重，邀請成員共同參與主持會議段落能提升歸屬感與團隊信任。"
+      },
+      {
+        id: 119, type: "multi", code: "[CH09P.246] 0029", selectCount: 2,
+        prompt: "下列哪些與網路上身份較為有關係？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "網路銀行的帳號" },
+          { key: "2", text: "登入到網頁的帳號" },
+          { key: "3", text: "個人撰寫的部落格" },
+          { key: "4", text: "社群媒體上所填寫的個人資料" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["3", "4"],
+        explanation: "數位身分（Online Identity）指的是他人在網路上認識你的公開形象與數位足跡，例如個人部落格與社群媒體個人資料。"
+      },
+      {
+        id: 120, type: "multi", code: "[CH06P.182] 0013", selectCount: 2,
+        prompt: "您是某個專案的小組成員，要和其他隊友合作攻克許多難題小組每週會舉行一次視訊會議在第二次會議時，您發現有兩位小組成員不熟悉視訊會議應用程式的功能您應該採取哪兩個動作幫助您的隊友？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "提醒小組成員必須學習如何使用相關功能" },
+          { key: "2", text: "發送電子郵件，逐步說明如何使用應用程式的功能" },
+          { key: "3", text: "鼓勵每位小組成員在下次會議前自行練習" },
+          { key: "4", text: "將功能的訓練影片連結傳送給小組成員" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "4"],
+        explanation: "提供具體操作步驟的教學信件與操作訓練影片連結，是協助隊友快速上手軟體功能最實質友善的支援方式。"
+      },
+      {
+        id: 121, type: "multi", code: "[CH04P.111] 0001", selectCount: 2,
+        prompt: "下列哪兩個編輯影片的方法會用來變造影片，改變影片內容的原始意義？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "在影片的結尾指出影片中的人員與攝影師" },
+          { key: "2", text: "將不同影片的部分編輯在一起" },
+          { key: "3", text: "在影片的結尾顯示連結，達到支援影片訊息的可靠來源" },
+          { key: "4", text: "顯示影片較長區段的簡短片段" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "4"],
+        explanation: "移花接木（將不同影片片段剪接在一起）與斷章取義（只擷取長影片中的極短片段）皆是常見扭曲影片原意的變造手法。"
+      },
+      {
+        id: 122, type: "multi", code: "[CH04P.114] 0004", selectCount: 2,
+        prompt: "有一則關於準備大學考試的學習指南故事，出現在您的社群媒體新聞摘要該故事包含下列資訊：最近一項 10 位學生的研究顯示，學生使用這個特定學習指南後，考試成績提升了 25%調查時，多位考試專家同意此敘述：「如果學生未使用此指南，可能無法獲得學院或大學認可所需的分數」您在內容中發現兩個常見的邏輯謬誤，並知道該故事可能不正確或帶有偏見請問該故事包含哪兩個邏輯謬誤？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "混淆視聽一呈現不相關的主題，以從原始的問題轉移注意力" },
+          { key: "2", text: "針對個人的人身攻擊一攻擊個人而非問題" },
+          { key: "3", text: "以偏概全一根據少量樣本推斷出概括整體的結論" },
+          { key: "4", text: "偽二分法一限制可能的選擇，避免考慮其他選擇" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["3", "4"],
+        explanation: "僅憑「10 位學生」就推論成績普遍提升屬於「以偏概全（樣本過少）」；宣稱「不用這本指南就考不上大學」屬於「偽二分法（非黑即白）」 。"
+      },
+      {
+        id: 123, type: "multi", code: "[CH08P.231] 0018", selectCount: 3,
+        prompt: "專家憂心整個社會因為對科技的依賴而遺失某些技能哪三種技能不會因為使用科技而消失？ ( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "心算" },
+          { key: "2", text: "死記硬背" },
+          { key: "3", text: "手眼協調" },
+          { key: "4", text: "靈活性" },
+          { key: "5", text: "地圖導覽" },
+          { key: "6", text: "組織力" }
+        ],
+        answer: ["3", "4", "6"],
+        explanation: "計算機、搜尋引擎與 GPS 導航會削弱心算、死背與看紙本地圖的能力；但身體的「手眼協調」、「靈活性」以及統整規劃的「組織力」不會因科技使用而消失。"
+      },
+      {
+        id: 124, type: "multi", code: "[CH05P.156] 0008", selectCount: 2,
+        prompt: "您的班級最近完成了數項小組專案，所以小組正在準備專案簡報小組會在您簡報時開直播，供遠端觀眾觀看您需要確定遠端觀眾能收看及聽見你的簡報請問在您簡報過程中，哪兩個舉動可以提高觀眾的參與度？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "要求在鏡頭前舉手投票或回答問題，鼓勵參與" },
+          { key: "2", text: "讓小組成員輪流上台報告" },
+          { key: "3", text: "清楚大聲地讀出簡報投影片的內容" },
+          { key: "4", text: "使用輕緩單調的聲調報告" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "3"],
+        explanation: "透過互動提問舉手投票能讓遠端觀眾參與其中；清楚大聲地讀出投影片內容則能確保遠端收音與視覺障礙觀眾都能完整接收資訊。"
+      },
+      {
+        id: 125, type: "multi", code: "[CH05P.148] 0006", selectCount: 2,
+        prompt: "您要開始經營一間手作麵包店，而且打算建立網站，以便客戶可以在該網站下單，並選擇到店取貨或宅配基於下列哪兩個原因，您應該建立訂購表單的原型？（請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "為了找出設計缺陷" },
+          { key: "2", text: "讓客戶在網站啟用之前，就能夠下訂單" },
+          { key: "3", text: "為了測試解決方案是否有效" },
+          { key: "4", text: "以便宣傳您的業務" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "3"],
+        explanation: "製作原型（Prototype）的核心目的是在正式開發上線前「測試解決方案是否符合使用者需求」並「及早找出介面或流程設計缺陷」。"
+      },
+      {
+        id: 126, type: "multi", code: "[CH08P.233] 0020", selectCount: 2,
+        prompt: "基於哪兩項原因應該執行病毒掃描？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "程式不用啟動，就開始自行作業" },
+          { key: "2", text: "電腦執行速度變得比平常慢" },
+          { key: "3", text: "網站出現彈出式廣告" },
+          { key: "4", text: "您在網路商店下單後，收到店家的電子郵件訊息" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "程式未經啟動卻自行在背景執行、系統效能異常變慢，皆是電腦可能感染惡意程式或木馬病毒的典型徵兆。"
+      },
+      {
+        id: 127, type: "multi", code: "[CH06P.180] 0010", selectCount: 2,
+        prompt: "您是某個學生小組的成員，正在為當地志工組織架設網站在最後一次與客戶交談後，客戶告訴您的老師，您的小組需要加強溝通技巧請問您應該採取哪兩個動作改善的溝通技巧？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "當客戶提出問題時，先概述問題再回答" },
+          { key: "2", text: "下次會議時讓其他小組成員接手溝通事項" },
+          { key: "3", text: "與客戶交談時，語氣積極而尊敬" },
+          { key: "4", text: "傳簡訊給客戶為自己的不良溝通致歉" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "4"],
+        explanation: "依本題庫標準答案：在回答前先概述客戶的問題以確認理解正確（1），並傳訊息向客戶為先前溝通不佳致歉展現誠意（4）。（註：選項3在原試題系統中設定答案為1、4）。"
+      },
+      {
+        id: 128, type: "multi", code: "[CH06P.180] 0011", selectCount: 2,
+        prompt: "您的學校正在舉辦線上科學博覽會您是一位學生大使，幫助協調科學博覽會您想確保參加科學博覽會的英語學習者感到賓至如歸，並了解學校的科學計劃您可以採取下列兩項動作，來確保線上科學博覽會的參與者感到賓至如歸？（請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "展示專案時，要求家人在家翻譯" },
+          { key: "2", text: "使用軟體建立並開放式字幕，並且以目標使用者的語言呈現" },
+          { key: "3", text: "透過手勢與視覺元素而非語言，來展示科學博覽會的專案，以協助觀看者理解訊息" },
+          { key: "4", text: "先以英語來展示科學博覽會的專案，然後再使用人數次多的語言" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "3"],
+        explanation: "提供多語言字幕以及善用圖表、視覺元素與肢體語言輔助說明，能有效跨越語言隔閡並提升包容性。"
+      },
+      {
+        id: 129, type: "multi", code: "[CH09P.240] 0023", selectCount: 3,
+        prompt: "下列哪三種方式可能會造成身份被盜竊的情況，當我們在使用社群媒體網站時？ ( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "開啟並閱讀公司的電子郵件信箱" },
+          { key: "2", text: "將瀏覽器設成較低層級的隱私權設定" },
+          { key: "3", text: "觀看好友們所發布的最新動態消息影片" },
+          { key: "4", text: "不加思索就隨便接受不認識的人所傳來的邀請" },
+          { key: "5", text: "不加思索就隨便回覆一封要求您更新帳戶資訊的電子郵件" },
+          { key: "6", text: "以上皆是" }
+        ],
+        answer: ["2", "4", "5"],
+        explanation: "隱私設定過低、隨意接受陌生人好友邀請（導致個資外洩）、回覆釣魚郵件更新帳戶資訊，皆是社群網站身分遭竊的三大主因。"
+      },
+      {
+        id: 130, type: "multi", code: "[CH09P.247] 0031", selectCount: 2,
+        prompt: "若想傳送一個重要訊息給同事，為了確保同事能夠清楚明白所收到的訊息內容，可以利用以下哪些通訊方式迅速完成這項工作？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "以電話方式聯繫" },
+          { key: "2", text: "以即時通訊方式聯繫" },
+          { key: "3", text: "以電子郵件方式聯繫" },
+          { key: "4", text: "以簡訊方式聯繫" },
+          { key: "5", text: "以視訊會議方式聯繫" },
+          { key: "6", text: "以上皆是" }
+        ],
+        answer: ["1", "5"],
+        explanation: "電話聯繫與視訊會議屬於即時雙向語音/影像溝通，能立刻確認對方是否清楚理解重要訊息並即時解答疑問。"
+      },
+      {
+        id: 131, type: "multi", code: "[CH09P.239] 0022", selectCount: 2,
+        prompt: "藉由以下哪兩項指標，我們可以判斷拜訪的網站應可進行安全購物？(請選擇2個答案項)",
+        options: [
+          { key: "1", text: "該網站詳細列出隱私權聲明和使用者條款" },
+          { key: "2", text: "該網站為知名且有良好聲譽的線上購物商店" },
+          { key: "3", text: "該網站的網址是以 http:// 為開頭，同時網站的首頁上也能看到許多的良好評價" },
+          { key: "4", text: "該網站要求使用者透過私人的電子郵件來傳送付款資訊，而不在網站直接傳送資訊" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "安全可靠的購物網站應具備明確的隱私權政策與服務條款，且為知名並具備良好商譽的平台（http:// 無加密且要求私下電郵付款皆極度危險）。"
+      },
+      {
+        id: 132, type: "multi", code: "[CH09P.247] 0030", selectCount: 2,
+        prompt: "當在網路上受到霸凌時，下列哪些處理方式較為合適？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "將加害人的地址告訴當局，如果知道的話" },
+          { key: "2", text: "將霸凌的畫面截取並記錄下來，以保留證據" },
+          { key: "3", text: "不用告訴任何人，用自己的方式來解決就可以" },
+          { key: "4", text: "在網路上反擊霸凌的人，讓他知道自己的行為是不對的" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "遇到網路霸凌應冷靜截圖保存證據，並向師長、家長或執法當局求助（提供已知加害者資訊），切勿隱忍或在網路上互罵反擊。"
+      },
+      {
+        id: 133, type: "multi", code: "[CH07P.204] 0016", selectCount: 2,
+        prompt: "能提供建設性貢獻的小組成員具備哪兩項特質？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "不知變通" },
+          { key: "2", text: "自以為是" },
+          { key: "3", text: "有自信" },
+          { key: "4", text: "有好奇心" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["3", "4"],
+        explanation: "「有自信」能勇於表達建設性想法，「有好奇心」能積極探索問題與新解法，是優秀團隊成員的重要特質。"
+      },
+      {
+        id: 134, type: "multi", code: "[CH09P.242] 0026", selectCount: 3,
+        prompt: "以下哪三項敘述是關於雲端運算服務？ ( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "雲端運算服務需要透過瀏覽器才能存取" },
+          { key: "2", text: "以雲端技術為基礎的運算服務基本上為不需要費用的" },
+          { key: "3", text: "雲端儲存空間服務會依據存放資料的總量大小來計費" },
+          { key: "4", text: "雲端運算也可能指的是軟體即服務 (SaaS)，而不一定是指資料的儲存空間" },
+          { key: "5", text: "可藉由設定將桌上型電腦以及行動裝置與雲端服務連結，並進行資料同步的作業" },
+          { key: "6", text: "以上皆是" }
+        ],
+        answer: ["3", "4", "5"],
+        explanation: "雲端服務包含 SaaS 軟體服務、依儲存空間用量計費，並支援跨桌機與行動裝置自動同步（不限瀏覽器，也可透過專用 App 存取，且超過免費額度需付費）。"
+      },
+      {
+        id: 135, type: "multi", code: "[CH06P.183] 0014", selectCount: 2,
+        prompt: "學校要求您設計一個網站，來追蹤學生參與社團的情況您要召集小組來提出解決問題的想法下列哪兩個動作能夠在討論的過程中帶來幫助？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "鼓勵大膽的想法" },
+          { key: "2", text: "不評論您同事的想法" },
+          { key: "3", text: "只分享您非常有信心的想法" },
+          { key: "4", text: "限制每名小組成員只能提出一或兩個想法" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "腦力激盪（Brainstorming）的核心原則是「延遲批判（不立即評論他人想法）」與「鼓勵大膽創新的點子」。"
+      },
+      {
+        id: 136, type: "multi", code: "[CH06P.185] 0015", selectCount: 3,
+        prompt: "您負責領導一個數位設計小組，小組正在為當地一項募款活動製作海報您將海報草稿傳送給了客戶，但客戶要求變更某些設計，您和小組成員都認為這些變更會降低海報的吸引力和訴求你需要與客戶就設計變更進行有效的溝通您應該採取下列哪三個動作？( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "提醒客戶的團隊擁有專業知識且經驗豐富，足以勝任最終的海報設計" },
+          { key: "2", text: "聚焦在各種設計選項的討論，而不是你對客戶變更的情緒化反應" },
+          { key: "3", text: "按客戶要求的變更出一張海報樣圖，傳送給客戶" },
+          { key: "4", text: "告訴客戶，您不想做任何變更" },
+          { key: "5", text: "告訴客戶，他們的意見概不接受" },
+          { key: "6", text: "要求客戶說明變更的理由及其對海報的影響" }
+        ],
+        answer: ["2", "3", "6"],
+        explanation: "面對客戶的設計修改要求，應保持客觀理性討論設計選項（2）、實際製作出客戶要求的版本樣圖供比較（3），並詢問其修改背後的考量與預期影響（6）。"
+      },
+      {
+        id: 137, type: "multi", code: "[CH05P.159] 0009", selectCount: 2,
+        prompt: "您要為您的學校設計一個網站，來追蹤學生參與社團的情況您安排了一項可用性測試，以便了解學生在該網站上的使用情況您應該採取哪兩項動作，以確保能取得良好的測試資料？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "聽取學生的意見，並記錄他們對該網站使用方面的所有疑問" },
+          { key: "2", text: "告訴學生為什麼學校要求您建立網站" },
+          { key: "3", text: "向學生展示如何使用該網站" },
+          { key: "4", text: "觀看學生使用該網站，並記下他們是否遇到問題" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "4"],
+        explanation: "可用性測試（Usability Testing）的重點是「不事先指導操作」，而是直接觀察受測者的自然操作過程並記錄其疑問與卡關之處。"
+      },
+      {
+        id: 138, type: "multi", code: "[CH09P.242] 0025", selectCount: 3,
+        prompt: "一個組織能夠以哪三種方式來使用雲端進行協同合作？ ( 請選擇 3 個答案 )",
+        options: [
+          { key: "1", text: "大家同時處理一份文件" },
+          { key: "2", text: "大家一同舉行網路會議" },
+          { key: "3", text: "在本地端的區域網路共用檔案" },
+          { key: "4", text: "使用電話線路來進行電話會議" },
+          { key: "5", text: "使用以網路為基礎的客戶關係管理 (CRM) 軟體" },
+          { key: "6", text: "以上皆是" }
+        ],
+        answer: ["1", "2", "5"],
+        explanation: "雲端共同編輯文件、雲端視訊網路會議、雲端 CRM 系統皆屬於透過網際網路進行的雲端協同合作方式（本地區域網路與傳統電話線不屬於雲端）。"
+      },
+      {
+        id: 139, type: "multi", code: "[CH09P.246] 0028", selectCount: 2,
+        prompt: "下列哪些方法較為合適，當我們購買了一隻新手機，需要將舊手機上的聯絡人資料轉移到新手機上面時？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "在新手機上重新輸入聯絡人資料" },
+          { key: "2", text: "利用電子郵件帳戶匯入聯絡人資料" },
+          { key: "3", text: "將聯絡人資料以電子郵件傳送到新的手機上" },
+          { key: "4", text: "利用雲端硬碟的同步功能來轉移聯絡人的資料" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "4"],
+        explanation: "透過登入同一個電子郵件帳戶（如 Google/Exchange）自動匯入聯絡人，或利用雲端同步功能轉移，是最快速且不易出錯的方法。"
+      },
+      {
+        id: 140, type: "multi", code: "[CH04P.113] 0003", selectCount: 2,
+        prompt: "有一則關於準備大學考試的學習指南故事，出現在您的社群媒體新聞摘要該故事包含下列資訊：最近一項 1000 位學生的研究，學生使用這個特定學習指南後，考試成績提升了 25%一位此研究相關的知名大學教授表示：「如果未使用此指南，可能無法獲得學院或大學認可所需的分數」您在內容中發現兩個常見的邏輯謬誤，並知道該故事可能不正確或帶有偏見請問該故事包含哪兩個邏輯謬誤？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "針對個人的人身攻擊一攻擊個人而非問題" },
+          { key: "2", text: "偽二分法一限制可能的選擇，避免考慮其他選擇" },
+          { key: "3", text: "訴諸傳統一忽略過去的問題，並假設事情現在已經有所改善" },
+          { key: "4", text: "訴諸權威一仰賴一位具名或未具名的專家作為辯論基礎" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "4"],
+        explanation: "引用與該研究有利害關係的大學教授背書屬於「訴諸權威」，宣稱不用該指南就考不上大學屬於「偽二分法」。"
+      },
+      {
+        id: 141, type: "multi", code: "[CH09P.239] 0021", selectCount: 2,
+        prompt: "下列哪兩項敘述是關於使用防毒軟體的好處？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "阻擋駭客入侵您的電腦" },
+          { key: "2", text: "消滅並移除大部分的電腦病毒" },
+          { key: "3", text: "可以防止已知的電腦病毒損害自己的電腦系統" },
+          { key: "4", text: "可以做到不允許任何電腦病毒或惡意軟體進入到您的電腦" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["2", "3"],
+        explanation: "防毒軟體透過病毒碼與行為偵測，能偵測並移除大部分電腦病毒，並防止已知病毒損害系統（但沒有任何防毒軟體能保證 100% 阻擋所有未知零日攻擊）。"
+      },
+      {
+        id: 142, type: "multi", code: "[CH04P.111] 0002", selectCount: 2,
+        prompt: "您正在進行線上研究，所以找了一些影片這些影片似乎能支持您的假設，但你需要判斷影片是否經過變造而改變了原本的訊息下列哪兩個編輯音訊的方法可能表示影片經過變造？ ( 請選擇 2 個答案 )",
+        options: [
+          { key: "1", text: "文字經過重新排列及穿插" },
+          { key: "2", text: "使用音樂原聲帶取代原始音訊" },
+          { key: "3", text: "原始音訊中新增了隱藏式輔助字幕" },
+          { key: "4", text: "影片結尾新增了識別攝影師的旁白" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "2"],
+        explanation: "將講者的話語剪輯重組（重新排列穿插）或直接用配樂覆蓋掉原始人聲，都可能刻意掩蓋或竄改影片原本傳達的訊息。"
+      },
+      {
+        id: 143, type: "multi", code: "[CH09P.243] 0027", selectCount: 2,
+        prompt: "下列關於網頁瀏覽器的敘述，哪些選項是正確的？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "網頁瀏覽器就等於網際網路" },
+          { key: "2", text: "網頁瀏覽器屬於搜尋引擎的一種" },
+          { key: "3", text: "網頁瀏覽器只可以用來管理網際網路的速度與頻寬" },
+          { key: "4", text: "網頁瀏覽器是一個可以用來搜索和顯示網頁上資料的應用程式" },
+          { key: "5", text: "網頁瀏覽器必須利用網址 (URL) 來辨別網路上的資源，例如：圖片、影片及網頁等" },
+          { key: "6", text: "以上皆是" }
+        ],
+        answer: ["4", "5"],
+        explanation: "網頁瀏覽器（如 Chrome、Edge、Safari）是解析 HTML 並顯示網頁資料的應用程式，透過 URL 網址定位網路上的各項資源。"
+      },
+      {
+        id: 144, type: "multi", code: "[CH08P.231] 0019", selectCount: 2,
+        prompt: "雲端運算資料中心在哪兩方面對環境造成負面的影響？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "所用化學冷卻劑多以危險物質製造" },
+          { key: "2", text: "建造地點多位於寒帶，破壞北極熊和其他野生動物的棲息地" },
+          { key: "3", text: "餘熱多棄置在附近的水源中，升高的水溫造成水生生物難以存活" },
+          { key: "4", text: "消耗由不可再生能源產生的巨量電力" },
+          { key: "5", text: "以上皆是" },
+          { key: "6", text: "以上皆非" }
+        ],
+        answer: ["1", "4"],
+        explanation: "大型資料中心全天候運作需要消耗巨量電力（多數仍依賴不可再生能源產生碳排），且冷卻系統常使用具環境危害風險的化學冷卻劑。"
+      },
+
+      // ==================== 新增綜合題庫（第 145–166 題） ====================
+      {
+        id: 145, type: "single", code: "[新增題庫] 0145",
+        prompt: "Liam 正在做數學作業，但不明白如何解答「4.1 分數」作業中的第 12 題。當 Liam 就此疑問向老師發送電子郵件時，主題行中應該怎麼寫？",
+        options: [
+          { key: "A", text: "（無主題）" },
+          { key: "B", text: "需要協助解答「4.1 分數」第 12 題" },
+          { key: "C", text: "緊急援助" },
+          { key: "D", text: "老師我需要協助請立即回覆我" }
+        ],
+        answer: "B",
+        explanation: "電子郵件主旨應具體、簡潔且明確指出課程單元與題號，方便老師快速理解問題內容並優先處理。"
+      },
+      {
+        id: 146, type: "single", code: "[新增題庫] 0146",
+        isVisualStructured: true,
+        prompt: "您不滿意 Google Chrome 自訂安裝所做的某些變更。您只需要使用顯示在「設定」功能表上的一個命令，即可將 Google Chrome 恢復為預設狀態。請問您應該選取下列哪個命令？",
+        visualHtml: `
+          <div class="card border-secondary-subtle bg-light">
+            <div class="card-header bg-primary text-white fw-bold">
+              <i class="bi bi-gear-fill me-1"></i>Google Chrome「設定」左側功能表結構
+            </div>
+            <div class="card-body small">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-white text-dark border">你與 Google</span>
+                <span class="badge bg-white text-dark border">自動填入</span>
+                <span class="badge bg-white text-dark border">安全檢查</span>
+                <span class="badge bg-white text-dark border">隱私權和安全性</span>
+                <span class="badge bg-white text-dark border">外觀</span>
+                <span class="badge bg-white text-dark border">搜尋引擎</span>
+                <span class="badge bg-white text-dark border">預設瀏覽器</span>
+                <span class="badge bg-white text-dark border">起始畫面</span>
+                <span class="badge bg-secondary text-white">▼ 進階：語言 / 下載 / 列印 / 無障礙設定 / 系統 / <strong>重設與清理</strong></span>
+              </div>
+            </div>
+          </div>
+        `,
+        options: [
+          { key: "A", text: "你與 Google" },
+          { key: "B", text: "外觀" },
+          { key: "C", text: "預設瀏覽器" },
+          { key: "D", text: "起始畫面" },
+          { key: "E", text: "重設與清理" }
+        ],
+        answer: "E",
+        explanation: "在 Chrome「設定」左側選單最下方的「重設與清理」中，可將瀏覽器設定還原成原始預設值。"
+      },
+      {
+        id: 147, type: "multi", code: "[新增題庫] 0147", selectCount: 3,
+        prompt: "當您使用多重身份驗證時，下列哪三種類型的身份驗證因素可用於證明您的身份？（請選擇 3 個答案）",
+        options: [
+          { key: "A", text: "您搜尋的東西" },
+          { key: "B", text: "您計算的東西" },
+          { key: "C", text: "您的生理特徵" },
+          { key: "D", text: "您製作的東西" },
+          { key: "E", text: "您知道的東西" },
+          { key: "F", text: "您擁有的東西" }
+        ],
+        answer: ["C", "E", "F"],
+        explanation: "多重要素驗證（MFA）的三大核心要素為：知識因素（您知道的東西，如密碼）、持有物因素（您擁有的東西，如手機/安全金鑰）、固有因素（您的生理特徵，如指紋/臉部辨識）。"
+      },
+      {
+        id: 148, type: "single", code: "[新增題庫] 0148",
+        isVisualStructured: true,
+        prompt: "您需要確保您的筆記型電腦能夠運行新的軟體應用程式。下表描述了該應用程式的系統要求，請問下列哪一項敘述是正確的？",
+        visualHtml: `
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered visual-table text-center">
+              <thead>
+                <tr>
+                  <th class="bg-warning-subtle">【最低需求】</th>
+                  <th class="bg-info-subtle">【推薦需求】</th>
+                  <th class="bg-success-subtle">【最佳需求】</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>支援 SSE2 的 64 位元雙核 2GHz CPU<br>4 GB 記憶體<br>1280×720 螢幕<br>內建 1 GB 記憶體的顯卡</td>
+                  <td>64 位元四核 CPU<br>16 GB 記憶體<br>1366×768 螢幕<br>內建 4 GB 記憶體的顯卡</td>
+                  <td>64 位元八核 CPU<br>32 GB 記憶體<br>1920×1080 螢幕<br>內建 12 GB 記憶體的顯卡</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-secondary mb-0 py-2 small">
+            <strong>這款筆記型電腦具有以下規格：</strong><br>
+            • CPU：支援 SSE2 的 64 位元雙核 2GHz CPU（僅達最低需求）<br>
+            • 記憶體：32 GB 記憶體<br>
+            • 螢幕：1920×1080 螢幕<br>
+            • 顯卡：內建 2 GB 記憶體的顯卡（未達推薦的 4 GB）
+          </div>
+        `,
+        options: [
+          { key: "A", text: "這台筆記型電腦符合最佳系統需求。" },
+          { key: "B", text: "這台筆記型電腦符合推薦系統需求。" },
+          { key: "C", text: "這台筆記型電腦符合最低系統需求。" },
+          { key: "D", text: "這台筆記型電腦不符合最低系統需求。" }
+        ],
+        answer: "C",
+        explanation: "雖然記憶體與螢幕達到最高標準，但 CPU（雙核 2GHz）與顯卡（2 GB）未達推薦等級（四核、4 GB 顯卡），因此整體規格僅符合「最低系統需求」。"
+      },
+      {
+        id: 149, type: "multi_tf", code: "[新增題庫] 0149",
+        prompt: "您在安全政策嚴格的公司工作。一位同事與您分享了該公司的密碼。對於下列每一項敘述，請選取【正確】或【錯誤】。（需 3 小題全對才算答對）",
+        subItems: [
+          { text: "1. 如果您使用他人的密碼，您的雇主可以限制您將來對公司網路的存取權限。", answer: "O" },
+          { text: "2. 為掩蓋同事上班遲到的事實，您使用其密碼登入公司網路替他簽到，這是詐欺行為。", answer: "O" },
+          { text: "3. 如果多人同時知曉某個同事的密碼並發生安全漏洞，那麼他們都可能被追究責任。", answer: "O" }
+        ],
+        answer: ["O", "O", "O"],
+        explanation: "1. 使用他人密碼違反帳號安全與存取管理原則，公司可依安全政策限制網路存取權限。\n2. 依本題情境，冒用同事帳號替他簽到以隱瞞遲到，屬於欺騙與偽造出勤紀錄的行為。\n3. 共用密碼會使操作難以追溯至個人；依本題情境，相關人員都可能被調查或追究責任。「可能」不代表每個人必然都有責任。"
+      },
+      {
+        id: 150, type: "multi", code: "[新增題庫] 0150", selectCount: 2,
+        prompt: "下列哪兩項動作可以提高文件的可讀性？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "全部大寫，使文字外觀更加統一。" },
+          { key: "2", text: "仔細選取與背景對比強烈的字體顏色。" },
+          { key: "3", text: "使用小而緊湊的字體大小，以防止段落跨頁。" },
+          { key: "4", text: "設定行距，使每行文字之間稍微有一點距離。" },
+          { key: "5", text: "選取獨特、裝飾性且符合現代潮流的字體系列。" }
+        ],
+        answer: ["2", "4"],
+        explanation: "高對比的文字顏色可提升辨識度，適當行距也能讓文字更容易閱讀；過小字體、全大寫或過度裝飾的字型反而會降低可讀性。"
+      },
+      {
+        id: 151, type: "multi_tf", code: "[新增題庫] 0151",
+        prompt: "您在社群媒體上看到一段影片，懷疑它可能是 AI 生成或遭竄改。下列動作是否有助於判斷影片是否可信？（需 4 小題全對才算答對）",
+        subItems: [
+          { text: "(1) 僅因影片中的說法不像講者會說的話，就直接判定影片是偽造的。", answer: "X" },
+          { text: "(2) 搜尋影片中的具體引述，確認是否有可信新聞來源報導。", answer: "O" },
+          { text: "(3) 考慮影片創作者、發布者或分享者的動機。", answer: "O" },
+          { text: "(4) 查看影片評論，確認是否有人提出偽造或其他問題的證據。", answer: "O" }
+        ],
+        answer: ["X", "O", "O", "O"],
+        explanation: "單憑內容「不像本人會說的話」不能直接證明影片造假；交叉查證可信來源、檢視發布動機及查看其他人提出的證據，都有助於判斷真偽。"
+      },
+      {
+        id: 152, type: "multi", code: "[新增題庫] 0152", selectCount: 2,
+        prompt: "建議採取下列哪兩種做法，幫助您隨時了解所使用數位應用程式的當前數位威脅、詐騙和安全漏洞？（請選擇 2 個答案）",
+        options: [
+          { key: "1", text: "訂閱行銷優惠和特別折扣。" },
+          { key: "2", text: "注意發布者發出的軟體更新與使用條款變更通知。" },
+          { key: "3", text: "關注發布數位工具獨立內容的社群媒體帳戶。" },
+          { key: "4", text: "每年只查看一次發布者網站。" }
+        ],
+        answer: ["2", "3"],
+        explanation: "軟體更新與條款變更通知能提供官方安全資訊，而可信的獨立數位安全資訊來源可補充風險與漏洞消息；行銷折扣與一年一次查看都不足以掌握即時威脅。"
+      },
+      {
+        id: 153, type: "single", code: "[新增題庫] 0153",
+        prompt: "在準備數位簡報時，您應該首先考慮下列哪一項因素，以確保它可以在各種設備上有效地觀看？",
+        options: [
+          { key: "1", text: "使用大量轉場和動畫。" },
+          { key: "2", text: "每張投影片放入盡可能多的文字。" },
+          { key: "3", text: "使用裝飾性字體吸引注意。" },
+          { key: "4", text: "優化圖像和影片的檔案大小，以確保快速載入與流暢播放。" }
+        ],
+        answer: "4",
+        explanation: "跨裝置觀看時，媒體檔案過大容易造成載入緩慢或播放不順，因此優化圖像與影片大小是較重要的相容性與效能考量。"
+      },
+      {
+        id: 154, type: "single", code: "[新增題庫] 0154",
+        prompt: "使用循環設計流程來創建數位產品有何益處？",
+        options: [
+          { key: "1", text: "遵循具有明確截止日期的嚴格時間表。" },
+          { key: "2", text: "不斷測試和改進產品以獲得最佳結果。" },
+          { key: "3", text: "獨立工作，不需其他團隊成員意見。" },
+          { key: "4", text: "以最少變更盡快交付最終產品。" }
+        ],
+        answer: "2",
+        explanation: "循環設計強調反覆測試、取得回饋、修正與再測試，讓產品在多次迭代中逐步改善。"
+      },
+      {
+        id: 155, type: "single", code: "[新增題庫] 0155",
+        prompt: "在重複使用某人的作品時，下列哪項動作最能反映對智慧財產權準則的理解？",
+        options: [
+          { key: "1", text: "遵守合理使用原則後提供歸屬。" },
+          { key: "2", text: "在合理使用前提下使用作品的一小部分。" },
+          { key: "3", text: "輕微修改原作後當成自己的作品。" },
+          { key: "4", text: "只在參考書目註明來源，不直接在文中引用。" }
+        ],
+        answer: "1",
+        explanation: "合理使用並不代表可以忽略來源，適當提供歸屬與引用能尊重原作者及智慧財產權。"
+      },
+      {
+        id: 156, type: "single", code: "[新增題庫] 0156",
+        prompt: "哪些類型的軟體可以在線上使用並且適用於 iOS 和 Android 裝置？",
+        options: [
+          { key: "1", text: "Chrome OS" },
+          { key: "2", text: "Microsoft 365" },
+          { key: "3", text: "Windows 11" },
+          { key: "4", text: "Mac OS" }
+        ],
+        answer: "2",
+        explanation: "Microsoft 365 提供線上服務與 iOS、Android 行動應用程式；其他選項主要是作業系統。"
+      },
+      {
+        id: 157, type: "single", code: "[新增題庫] 0157",
+        prompt: "下列哪組詞彙描述了嵌入圖像的文本，該文本描述圖像的視覺內容，以便由螢幕閱讀器為視障人士朗讀？",
+        options: [
+          { key: "1", text: "替代文字" },
+          { key: "2", text: "標題" },
+          { key: "3", text: "字幕" },
+          { key: "4", text: "引用樣式" }
+        ],
+        answer: "1",
+        explanation: "替代文字（Alt Text）用文字描述圖片內容，可由螢幕閱讀器讀出，是提升網站與文件無障礙的重要方式。"
+      },
+      {
+        id: 158, type: "single", code: "[新增題庫] 0158",
+        prompt: "建議使用下列哪個選項來幫助您建立可以記住的安全密碼？",
+        options: [
+          { key: "1", text: "最喜歡的顏色和動物。" },
+          { key: "2", text: "社群媒體中的個人資料名稱。" },
+          { key: "3", text: "以數字結尾的名稱。" },
+          { key: "4", text: "使用隨機短語的部分內容。" }
+        ],
+        answer: "4",
+        explanation: "隨機且較長的短語比個人資訊、常見名稱或簡單加數字更難猜測，同時仍可兼顧記憶性。"
+      },
+      {
+        id: 159, type: "multi_tf", code: "[新增題庫] 0159",
+        prompt: "對於下列每項敘述，請選取「正確」或「錯誤」。（需 4 小題全對才算答對）",
+        subItems: [
+          { text: "(1) 如果網頁註明內容來源，其可信度會更高。", answer: "O" },
+          { text: "(2) 當網站地址以 .org 結尾時，就能確定該來源可靠。", answer: "X" },
+          { text: "(3) 諮詢多個來源是確定網站準確性的好方法。", answer: "O" },
+          { text: "(4) 搜尋引擎最前面的結果通常就是最可靠的。", answer: "X" }
+        ],
+        answer: ["O", "X", "O", "X"],
+        explanation: "註明來源與交叉查證多個來源都有助於評估可信度；但網域名稱或搜尋排名本身不能保證內容可靠。"
+      },
+      {
+        id: 160, type: "single", code: "[新增題庫] 0160",
+        prompt: "您的團隊正在為一家本地企業創建網站。您擔任團隊發言人，但並不掌握所有資訊。與企業所有者進行線上會議時，軟體可為不同參與者啟用或停用聊天功能。您應如何配置聊天功能？",
+        options: [
+          { key: "1", text: "允許所有參與者彼此聊天。" },
+          { key: "2", text: "關閉聊天功能。" },
+          { key: "3", text: "僅允許您和客戶聊天。" },
+          { key: "4", text: "僅允許您和團隊成員聊天。" }
+        ],
+        answer: "4",
+        explanation: "您是發言人但不掌握所有資訊，因此保留團隊內部聊天，可讓成員即時補充資訊，同時避免內部討論直接暴露給客戶。"
+      },
+      {
+        id: 161, type: "single", code: "[新增題庫] 0161",
+        prompt: "老師要求您將作業儲存在雲端特定資料夾，而且雲端儲存平台已啟用版本控制。這能讓您做到哪項動作？",
+        options: [
+          { key: "1", text: "從任何作業系統存取檔案。" },
+          { key: "2", text: "檢索已從雲端刪除的檔案。" },
+          { key: "3", text: "從雲端檢索檔案的舊版本。" },
+          { key: "4", text: "從任何版本的雲端儲存應用程式存取檔案。" }
+        ],
+        answer: "3",
+        explanation: "版本控制會保留檔案不同時間點的版本，因此可查看或還原舊版本。"
+      },
+      {
+        id: 162, type: "single", code: "[新增題庫] 0162",
+        prompt: "Jackson 在電子產品商店工作。顧客詢問是否能修理一台經常故障的舊型筆記型電腦。Jackson 要了解問題，最好的第一步是什麼？",
+        options: [
+          { key: "1", text: "立即辦理退款。" },
+          { key: "2", text: "向客戶詢問任何錯誤訊息。" },
+          { key: "3", text: "直接說電腦太舊無法修理。" },
+          { key: "4", text: "建議購買新電腦。" }
+        ],
+        answer: "2",
+        explanation: "問題排解應先蒐集症狀與錯誤訊息，再進一步判斷原因，而不是在資訊不足時直接退款、判定無法修理或要求換新。"
+      },
+      {
+        id: 163, type: "single", code: "[新增題庫] 0163",
+        prompt: "如何確保您對專案小組的貢獻最有效？",
+        options: [
+          { key: "1", text: "始終發揮領導作用，替小組做決策。" },
+          { key: "2", text: "直到小組要求才透露自己的想法。" },
+          { key: "3", text: "接受建議並願意調整自己的想法。" },
+          { key: "4", text: "只專注於自己負責的任務。" }
+        ],
+        answer: "3",
+        explanation: "有效合作需要願意聽取回饋並依團隊需要調整想法，而不是只主導、保持沉默或只顧自己的工作。"
+      },
+      {
+        id: 164, type: "single", code: "[新增題庫] 0164",
+        prompt: "為專案小組做出建設性貢獻的關鍵是什麼？",
+        options: [
+          { key: "1", text: "同意所有想法來避免衝突。" },
+          { key: "2", text: "比其他成員更快完成任務。" },
+          { key: "3", text: "僅專注自己負責的任務。" },
+          { key: "4", text: "提供有助於改善小組工作的回饋意見。" }
+        ],
+        answer: "4",
+        explanation: "建設性貢獻重點在於提出具體、可改善團隊工作的回饋，而不是一味附和、競速或只顧個人任務。"
+      },
+      {
+        id: 165, type: "single", code: "[新增題庫] 0165",
+        prompt: "您正上網搜尋研究專案的資訊，但搜尋結果沒有給您預期的答案。您應採取哪項行動？",
+        options: [
+          { key: "1", text: "刷新頁面並重新搜尋。" },
+          { key: "2", text: "清除瀏覽器快取並重新搜尋。" },
+          { key: "3", text: "重新表述搜尋字詞，使其更加具體。" },
+          { key: "4", text: "在搜尋詞彙中使用較少的字詞。" }
+        ],
+        answer: "3",
+        explanation: "搜尋結果不精準時，重新組合並具體化關鍵字，通常比刷新頁面或清除快取更能改善搜尋結果。"
+      },
+      {
+        id: 166, type: "tf", code: "[新增題庫] 0166",
+        prompt: "您正在為課程進行線上研究。下列搜尋主題使用布林搜尋是否有助於更快找到相關結果？",
+        statement: "南半球的天象",
+        answer: "O",
+        explanation: "布林搜尋可組合地區與主題條件，協助限定搜尋結果。"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 應用程式狀態管理
+     * =========================================================================
+     */
+    let state = {
+      quizQuestions: [],      // 本次測驗題目陣列（含選項順序調整後副本）
+      userAnswers: {},        // 儲存作答：{ index: "O" | "1" | ["2","3"] | ["O","X",...] }
+      checkedPractice: {},    // 練習模式下已點擊檢查答案的題目索引
+      currentIndex: 0,        // 目前作答題號索引 (0-based)
+      examMode: "exam",       // "exam" 或 "practice"
+      timerInterval: null,
+      elapsedSeconds: 0,
+      lastSettings: { startQ: 1, endQ: 166, count: 20, shuffleQ: true, shuffleOpt: false, mode: "exam" },
+      gradedResults: []       // 交卷後的批改結果陣列
+    };
+
+    let confirmModalInstance = null;
+
+    // 初始化
+    document.addEventListener("DOMContentLoaded", () => {
+      confirmModalInstance = new bootstrap.Modal(document.getElementById("confirmModal"));
+      document.getElementById("startQ").addEventListener("input", updateRangePreview);
+      document.getElementById("endQ").addEventListener("input", updateRangePreview);
+      updateRangePreview();
+    });
+
+    /**
+     * 更新範圍預覽與最大出題數限制
+     */
+    function updateRangePreview() {
+      let s = parseInt(document.getElementById("startQ").value, 10);
+      let e = parseInt(document.getElementById("endQ").value, 10);
+      const alertBox = document.getElementById("setupAlert");
+
+      if (isNaN(s) || isNaN(e) || s < 1 || e > 166 || s > e) {
+        alertBox.textContent = "請輸入有效的題號範圍（1 至 166，且起始題號不可大於結束題號）。";
+        alertBox.classList.remove("d-none");
+        return;
+      }
+      alertBox.classList.add("d-none");
+
+      const filtered = QUESTION_BANK.filter(q => q.id >= s && q.id <= e);
+      const total = filtered.length;
+      const tfCount = filtered.filter(q => q.type === "tf" || q.type === "multi_tf").length;
+      const singleCount = filtered.filter(q => q.type === "single").length;
+      const multiCount = filtered.filter(q => q.type === "multi").length;
+
+      document.getElementById("previewRangeText").textContent = `第 ${s} 題 ～ 第 ${e} 題`;
+      document.getElementById("previewTotalCount").textContent = total;
+      document.getElementById("previewTfCount").textContent = tfCount;
+      document.getElementById("previewSingleCount").textContent = singleCount;
+      document.getElementById("previewMultiCount").textContent = multiCount;
+      document.getElementById("maxCountLabel").textContent = total;
+
+      const countInput = document.getElementById("quizCount");
+      countInput.max = total;
+      if (parseInt(countInput.value, 10) > total) {
+        countInput.value = total;
+      }
+    }
+
+    function setRange(start, end) {
+      document.getElementById("startQ").value = start;
+      document.getElementById("endQ").value = end;
+      updateRangePreview();
+    }
+
+    function setQuizCount(val) {
+      const max = parseInt(document.getElementById("maxCountLabel").textContent, 10) || 166;
+      const countInput = document.getElementById("quizCount");
+      if (val === "all") {
+        countInput.value = max;
+      } else {
+        countInput.value = Math.min(val, max);
+      }
+    }
+
+    /**
+     * Fisher-Yates 洗牌演算法
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * 開始測驗
+     */
+    function startQuiz(customQuestionList = null) {
+      const alertBox = document.getElementById("setupAlert");
+      let selectedQuestions = [];
+
+      if (customQuestionList) {
+        selectedQuestions = customQuestionList;
+      } else {
+        const s = parseInt(document.getElementById("startQ").value, 10);
+        const e = parseInt(document.getElementById("endQ").value, 10);
+        const count = parseInt(document.getElementById("quizCount").value, 10);
+        const shuffleQ = document.getElementById("shuffleQuestions").checked;
+        const shuffleOpt = document.getElementById("shuffleOptions").checked;
+        const mode = document.querySelector('input[name="examMode"]:checked').value;
+
+        if (isNaN(s) || isNaN(e) || s < 1 || e > 166 || s > e) {
+          alertBox.textContent = "題號範圍設定有誤，請確認起始與結束題號介於 1 至 166 之間。";
+          alertBox.classList.remove("d-none");
+          return;
+        }
+
+        const pool = QUESTION_BANK.filter(q => q.id >= s && q.id <= e);
+        if (isNaN(count) || count < 1 || count > pool.length) {
+          alertBox.textContent = `出題數量必須介於 1 至 ${pool.length} 題之間。`;
+          alertBox.classList.remove("d-none");
+          return;
+        }
+
+        alertBox.classList.add("d-none");
+        state.lastSettings = { startQ: s, endQ: e, count, shuffleQ, shuffleOpt, mode };
+        state.examMode = mode;
+
+        const orderedPool = shuffleQ ? shuffleArray(pool) : [...pool];
+        selectedQuestions = orderedPool.slice(0, count).map(q => prepareQuestionInstance(q, shuffleOpt));
+      }
+
+      // 重置測驗狀態
+      state.quizQuestions = selectedQuestions;
+      state.userAnswers = {};
+      state.checkedPractice = {};
+      state.currentIndex = 0;
+      state.elapsedSeconds = 0;
+
+      // 切換畫面
+      document.getElementById("setupSection").classList.add("d-none");
+      document.getElementById("resultSection").classList.add("d-none");
+      document.getElementById("quizSection").classList.remove("d-none");
+
+      document.getElementById("modeBadge").textContent =
+        state.examMode === "practice" ? "即時對答案練習模式" : "整份交卷模擬考模式";
+
+      startTimer();
+      renderQuestionNav();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * 準備單題實例（若開啟隨機選項順序且非圖表結構題、非包含「以上皆是/以上皆非」選項，則洗牌選項）
+     */
+    function prepareQuestionInstance(q, shuffleOpt) {
+      const clone = JSON.parse(JSON.stringify(q));
+      if (shuffleOpt && (clone.type === "single" || clone.type === "multi") && !clone.isVisualStructured) {
+        const hasFixedOption = clone.options.some(o => o.text.includes("以上皆是") || o.text.includes("以上皆非"));
+        if (!hasFixedOption) {
+          clone.options = shuffleArray(clone.options);
+        }
+      }
+      return clone;
+    }
+
+    /**
+     * 計時器邏輯
+     */
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, "0");
+      const secs = String(state.elapsedSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }
+
+    /**
+     * 渲染右側題目導覽面板
+     */
+    function renderQuestionNav() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      state.quizQuestions.forEach((q, idx) => {
+        const isAnswered = isQuestionAnswered(idx);
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn btn-outline-secondary nav-grid-btn ${isAnswered ? "answered" : ""} ${idx === state.currentIndex ? "current" : ""}`;
+        btn.textContent = idx + 1;
+        btn.title = `第 ${idx + 1} 題（題庫 #${String(q.id).padStart(3, "0")}）`;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredCountText").textContent = `已答 ${answeredCount} / ${state.quizQuestions.length}`;
+    }
+
+    /**
+     * 判斷某題是否已完整作答
+     */
+    function isQuestionAnswered(idx) {
+      const q = state.quizQuestions[idx];
+      const ans = state.userAnswers[idx];
+      if (!ans) return false;
+      if (q.type === "tf" || q.type === "single") {
+        return typeof ans === "string" && ans.length > 0;
+      }
+      if (q.type === "multi") {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      if (q.type === "multi_tf") {
+        return Array.isArray(ans) && ans.filter(v => v === "O" || v === "X").length === q.subItems.length;
+      }
+      return false;
+    }
+
+    /**
+     * 渲染當前題目畫面
+     */
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const total = state.quizQuestions.length;
+      const q = state.quizQuestions[idx];
+      const isChecked = !!state.checkedPractice[idx];
+
+      // 進度列與徽章
+      document.getElementById("progressText").textContent = `第 ${idx + 1} / ${total} 題`;
+      document.getElementById("progressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      document.getElementById("qOrigNumBadge").textContent = `原始題號：#${String(q.id).padStart(3, "0")}`;
+      document.getElementById("qCodeBadge").textContent = q.code;
+
+      const typeBadge = document.getElementById("qTypeBadge");
+      if (q.type === "tf") {
+        typeBadge.className = "badge badge-type-tf px-3 py-2";
+        typeBadge.textContent = "是非題";
+      } else if (q.type === "multi_tf") {
+        typeBadge.className = "badge badge-type-tf px-3 py-2";
+        typeBadge.textContent = `組合是非題（共 ${q.subItems.length} 小題）`;
+      } else if (q.type === "single") {
+        typeBadge.className = "badge badge-type-single px-3 py-2";
+        typeBadge.textContent = q.isVisualStructured ? "單選題（結構化圖表還原）" : "單選題";
+      } else if (q.type === "multi") {
+        typeBadge.className = "badge badge-type-multi px-3 py-2";
+        typeBadge.textContent = `複選題（請選擇 ${q.selectCount} 個答案）`;
+      }
+
+      // 題幹敘述
+      const promptArea = document.getElementById("qPromptArea");
+      if (q.type === "tf") {
+        promptArea.innerHTML = `
+          <p class="text-secondary mb-3">${escapeHtml(q.prompt)}</p>
+          <div class="statement-box fs-5 text-dark">
+            <span class="badge bg-primary me-2">判斷敘述</span>${escapeHtml(q.statement)}
+          </div>
+        `;
+      } else {
+        promptArea.innerHTML = `<p class="fw-medium mb-0">${escapeHtml(q.prompt)}</p>`;
+      }
+
+      // 視覺化表格區塊
+      const visualArea = document.getElementById("qVisualArea");
+      if (q.visualHtml) {
+        visualArea.innerHTML = q.visualHtml;
+        visualArea.classList.remove("d-none");
+      } else {
+        visualArea.innerHTML = "";
+        visualArea.classList.add("d-none");
+      }
+
+      // 作答選項區
+      const optionsArea = document.getElementById("qOptionsArea");
+      optionsArea.innerHTML = "";
+
+      if (q.type === "tf") {
+        renderSingleTfOptions(optionsArea, q, idx, isChecked);
+      } else if (q.type === "multi_tf") {
+        renderMultiTfOptions(optionsArea, q, idx, isChecked);
+      } else if (q.type === "single") {
+        renderSingleChoiceOptions(optionsArea, q, idx, isChecked);
+      } else if (q.type === "multi") {
+        renderMultiChoiceOptions(optionsArea, q, idx, isChecked);
+      }
+
+      // 練習模式回饋區
+      const feedbackArea = document.getElementById("practiceFeedbackArea");
+      const checkBtn = document.getElementById("checkAnsBtn");
+      if (state.examMode === "practice") {
+        checkBtn.classList.remove("d-none");
+        if (isChecked) {
+          const evalRes = evaluateQuestion(q, state.userAnswers[idx]);
+          feedbackArea.innerHTML = `
+            <div class="alert ${evalRes.isCorrect ? "alert-success" : "alert-danger"} mb-2">
+              <div class="fw-bold mb-1">
+                ${evalRes.isCorrect ? '<i class="bi bi-check-circle-fill me-1"></i>答對了！' : '<i class="bi bi-x-circle-fill me-1"></i>答錯了！'}
+              </div>
+              <div>標準答案：<strong>${evalRes.correctDisplay}</strong></div>
+            </div>
+            <div class="explanation-box">
+              <strong><i class="bi bi-lightbulb-fill me-1"></i>解析說明：</strong><br>
+              ${escapeHtml(q.explanation).replace(/\n/g, "<br>")}
+            </div>
+          `;
+          feedbackArea.classList.remove("d-none");
+        } else {
+          feedbackArea.classList.add("d-none");
+        }
+      } else {
+        checkBtn.classList.add("d-none");
+        feedbackArea.classList.add("d-none");
+      }
+
+      // 上下題與交卷按鈕狀態
+      document.getElementById("prevBtn").disabled = idx === 0;
+      if (idx === total - 1) {
+        document.getElementById("nextBtn").classList.add("d-none");
+        document.getElementById("submitBtn").classList.remove("d-none");
+      } else {
+        document.getElementById("nextBtn").classList.remove("d-none");
+        document.getElementById("submitBtn").classList.add("d-none");
+      }
+    }
+
+    /**
+     * 渲染單一是非題按鈕
+     */
+    function renderSingleTfOptions(container, q, idx, isChecked) {
+      const currentAns = state.userAnswers[idx] || "";
+      const row = document.createElement("div");
+      row.className = "row g-3";
+
+      const choices = [
+        { val: "O", label: "O（正確 / 是）", icon: "bi-check-circle" },
+        { val: "X", label: "X（錯誤 / 否）", icon: "bi-x-circle" }
+      ];
+
+      choices.forEach(c => {
+        const col = document.createElement("div");
+        col.className = "col-sm-6";
+        let extraClass = "";
+        if (currentAns === c.val) {
+          extraClass = c.val === "O" ? "selected-o" : "selected-x";
+        }
+        if (isChecked) {
+          if (q.answer === c.val) extraClass += " border-success border-3";
+          else if (currentAns === c.val && currentAns !== q.answer) extraClass += " border-danger border-3";
+        }
+
+        col.innerHTML = `
+          <button type="button" class="btn tf-btn w-100 d-flex align-items-center justify-content-center gap-2 ${extraClass}">
+            <i class="bi ${c.icon} fs-4"></i>
+            <span>${c.label}</span>
+          </button>
+        `;
+        col.querySelector("button").onclick = () => {
+          state.userAnswers[idx] = c.val;
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+        row.appendChild(col);
+      });
+
+      container.appendChild(row);
+    }
+
+    /**
+     * 渲染多子題組合是非題（149, 151, 159題）
+     */
+    function renderMultiTfOptions(container, q, idx, isChecked) {
+      if (!Array.isArray(state.userAnswers[idx])) {
+        state.userAnswers[idx] = new Array(q.subItems.length).fill(null);
+      }
+      const userArr = state.userAnswers[idx];
+
+      q.subItems.forEach((sub, sIdx) => {
+        const subCard = document.createElement("div");
+        subCard.className = "border rounded-3 p-3 mb-3 bg-light";
+        const uVal = userArr[sIdx];
+
+        let statusBadge = "";
+        if (isChecked) {
+          const ok = uVal === sub.answer;
+          statusBadge = ok
+            ? `<span class="badge bg-success ms-2">正確</span>`
+            : `<span class="badge bg-danger ms-2">錯誤（正解：${sub.answer}）</span>`;
+        }
+
+        subCard.innerHTML = `
+          <div class="fw-semibold mb-2 text-dark">${escapeHtml(sub.text)} ${statusBadge}</div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn flex-fill fw-bold ${uVal === "O" ? "btn-success" : "btn-outline-success"}">
+              <i class="bi bi-check-lg me-1"></i>O（正確）
+            </button>
+            <button type="button" class="btn flex-fill fw-bold ${uVal === "X" ? "btn-danger" : "btn-outline-danger"}">
+              <i class="bi bi-x-lg me-1"></i>X（錯誤）
+            </button>
+          </div>
+        `;
+
+        const btns = subCard.querySelectorAll("button");
+        btns[0].onclick = () => {
+          state.userAnswers[idx][sIdx] = "O";
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+        btns[1].onclick = () => {
+          state.userAnswers[idx][sIdx] = "X";
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+
+        container.appendChild(subCard);
+      });
+    }
+
+    /**
+     * 渲染單選題選項卡片
+     */
+    function renderSingleChoiceOptions(container, q, idx, isChecked) {
+      const currentAns = state.userAnswers[idx] || "";
+      const stack = document.createElement("div");
+      stack.className = "d-flex flex-column gap-2";
+
+      q.options.forEach(opt => {
+        const isSel = currentAns === opt.key;
+        let stateClass = isSel ? "selected" : "";
+        if (isChecked) {
+          if (opt.key === q.answer) stateClass = "correct-ans";
+          else if (isSel && opt.key !== q.answer) stateClass = "wrong-ans";
+        }
+
+        const card = document.createElement("div");
+        card.className = `option-card d-flex align-items-start gap-3 ${stateClass}`;
+        card.innerHTML = `
+          <div class="mt-1">
+            <i class="bi ${isSel ? "bi-record-circle-fill text-primary" : "bi-circle text-secondary"} fs-5"></i>
+          </div>
+          <div class="flex-grow-1">
+            <span class="badge bg-secondary-subtle text-dark me-2">${escapeHtml(opt.key)}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </div>
+        `;
+        card.onclick = () => {
+          state.userAnswers[idx] = opt.key;
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+        stack.appendChild(card);
+      });
+
+      container.appendChild(stack);
+    }
+
+    /**
+     * 渲染複選題選項卡片
+     */
+    function renderMultiChoiceOptions(container, q, idx, isChecked) {
+      if (!Array.isArray(state.userAnswers[idx])) {
+        state.userAnswers[idx] = [];
+      }
+      const selectedArr = state.userAnswers[idx];
+
+      const hint = document.createElement("div");
+      hint.className = "small fw-semibold text-primary mb-2";
+      hint.innerHTML = `<i class="bi bi-info-circle me-1"></i>本題為複選題，請勾選 <strong>${q.selectCount}</strong> 個選項（目前已選 ${selectedArr.length} 個）：`;
+      container.appendChild(hint);
+
+      const stack = document.createElement("div");
+      stack.className = "d-flex flex-column gap-2";
+
+      q.options.forEach(opt => {
+        const isSel = selectedArr.includes(opt.key);
+        let stateClass = isSel ? "selected" : "";
+        if (isChecked) {
+          if (q.answer.includes(opt.key)) stateClass = "correct-ans";
+          else if (isSel && !q.answer.includes(opt.key)) stateClass = "wrong-ans";
+        }
+
+        const card = document.createElement("div");
+        card.className = `option-card d-flex align-items-start gap-3 ${stateClass}`;
+        card.innerHTML = `
+          <div class="mt-1">
+            <i class="bi ${isSel ? "bi-check-square-fill text-primary" : "bi-square text-secondary"} fs-5"></i>
+          </div>
+          <div class="flex-grow-1">
+            <span class="badge bg-secondary-subtle text-dark me-2">${escapeHtml(opt.key)}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </div>
+        `;
+        card.onclick = () => {
+          const arr = state.userAnswers[idx];
+          const pos = arr.indexOf(opt.key);
+          if (pos >= 0) {
+            arr.splice(pos, 1);
+          } else {
+            arr.push(opt.key);
+          }
+          renderCurrentQuestion();
+          renderQuestionNav();
+        };
+        stack.appendChild(card);
+      });
+
+      container.appendChild(stack);
+    }
+
+    /**
+     * 練習模式：立即檢查當前題目答案
+     */
+    function checkCurrentPracticeAnswer() {
+      state.checkedPractice[state.currentIndex] = true;
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionNav();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionNav();
+      }
+    }
+
+    /**
+     * 確認交卷 Modal
+     */
+    function confirmSubmitQuiz() {
+      const total = state.quizQuestions.length;
+      let answered = 0;
+      for (let i = 0; i < total; i++) {
+        if (isQuestionAnswered(i)) answered++;
+      }
+      const unanswered = total - answered;
+
+      document.getElementById("confirmModalTitle").textContent = "確認交卷";
+      document.getElementById("confirmModalBody").innerHTML = unanswered > 0
+        ? `您尚有 <strong class="text-danger">${unanswered} 題</strong> 尚未作答（已完成 ${answered}/${total} 題），確定要現在交卷嗎？`
+        : `您已完成全部 <strong>${total} 題</strong> 作答，確定要交卷並查看成績嗎？`;
+
+      const okBtn = document.getElementById("confirmModalOkBtn");
+      okBtn.className = "btn btn-success fw-semibold";
+      okBtn.textContent = "確認交卷";
+      okBtn.onclick = () => {
+        confirmModalInstance.hide();
+        gradeAndShowResults();
+      };
+      confirmModalInstance.show();
+    }
+
+    /**
+     * 返回首頁確認（若正在測驗中）
+     */
+    function confirmReturnHome(e) {
+      e.preventDefault();
+      if (!document.getElementById("quizSection").classList.contains("d-none")) {
+        document.getElementById("confirmModalTitle").textContent = "返回首頁設定";
+        document.getElementById("confirmModalBody").textContent = "目前測驗尚未交卷，返回首頁將會清除本次作答進度，確定要離開嗎？";
+        const okBtn = document.getElementById("confirmModalOkBtn");
+        okBtn.className = "btn btn-danger fw-semibold";
+        okBtn.textContent = "確定離開";
+        okBtn.onclick = () => {
+          confirmModalInstance.hide();
+          returnToHome();
+        };
+        confirmModalInstance.show();
+      } else {
+        returnToHome();
+      }
+    }
+
+    function returnToHome() {
+      clearInterval(state.timerInterval);
+      document.getElementById("quizSection").classList.add("d-none");
+      document.getElementById("resultSection").classList.add("d-none");
+      document.getElementById("setupSection").classList.remove("d-none");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * 單題評分比對函式
+     */
+    function evaluateQuestion(q, userAns) {
+      if (q.type === "tf") {
+        const u = userAns || "未作答";
+        const isCorrect = u === q.answer;
+        return {
+          isCorrect,
+          userDisplay: u === "O" ? "O（正確 / 是）" : u === "X" ? "X（錯誤 / 否）" : "未作答",
+          correctDisplay: q.answer === "O" ? "O（正確 / 是）" : "X（錯誤 / 否）"
+        };
+      }
+
+      if (q.type === "multi_tf") {
+        const uArr = Array.isArray(userAns) ? userAns : new Array(q.subItems.length).fill(null);
+        const isCorrect = q.answer.every((ans, i) => uArr[i] === ans);
+        const userDisplay = q.subItems.map((sub, i) => `(${i + 1}) ${uArr[i] || "未答"}`).join(" ／ ");
+        const correctDisplay = q.subItems.map((sub, i) => `(${i + 1}) ${sub.answer}`).join(" ／ ");
+        return { isCorrect, userDisplay, correctDisplay };
+      }
+
+      if (q.type === "single") {
+        const u = userAns || "";
+        const isCorrect = u === q.answer;
+        const uOpt = q.options.find(o => o.key === u);
+        const cOpt = q.options.find(o => o.key === q.answer);
+        return {
+          isCorrect,
+          userDisplay: uOpt ? `(${uOpt.key}) ${uOpt.text}` : "未作答",
+          correctDisplay: cOpt ? `(${cOpt.key}) ${cOpt.text}` : q.answer
+        };
+      }
+
+      if (q.type === "multi") {
+        const uArr = Array.isArray(userAns) ? [...userAns].sort() : [];
+        const cArr = [...q.answer].sort();
+        const isCorrect = uArr.length === cArr.length && uArr.every((v, i) => v === cArr[i]);
+        const userDisplay = uArr.length > 0
+          ? uArr.map(k => {
+              const o = q.options.find(item => item.key === k);
+              return o ? `(${k}) ${o.text}` : k;
+            }).join("；")
+          : "未作答";
+        const correctDisplay = cArr.map(k => {
+          const o = q.options.find(item => item.key === k);
+          return o ? `(${k}) ${o.text}` : k;
+        }).join("；");
+        return { isCorrect, userDisplay, correctDisplay };
+      }
+
+      return { isCorrect: false, userDisplay: "未作答", correctDisplay: "" };
+    }
+
+    /**
+     * 交卷計分並顯示結果畫面
+     */
+    function gradeAndShowResults() {
+      clearInterval(state.timerInterval);
+
+      let correctCount = 0;
+      const stats = {
+        tf: { label: "是非題（含組合是非）", total: 0, correct: 0 },
+        single: { label: "單選題", total: 0, correct: 0 },
+        multi: { label: "複選題", total: 0, correct: 0 }
+      };
+
+      state.gradedResults = state.quizQuestions.map((q, idx) => {
+        const res = evaluateQuestion(q, state.userAnswers[idx]);
+        if (res.isCorrect) correctCount++;
+
+        const catKey = (q.type === "tf" || q.type === "multi_tf") ? "tf" : q.type;
+        stats[catKey].total++;
+        if (res.isCorrect) stats[catKey].correct++;
+
+        return {
+          index: idx + 1,
+          question: q,
+          ...res
+        };
+      });
+
+      const total = state.quizQuestions.length;
+      const score = Math.round((correctCount / total) * 100);
+      const wrongCount = total - correctCount;
+
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("finalRatioText").textContent = `答對 ${correctCount} / ${total} 題`;
+
+      const mins = Math.floor(state.elapsedSeconds / 60);
+      const secs = state.elapsedSeconds % 60;
+      document.getElementById("finalTimeText").textContent = `${mins} 分 ${secs} 秒`;
+
+      // 各題型統計卡片
+      const statsGrid = document.getElementById("categoryStatsGrid");
+      statsGrid.innerHTML = "";
+      Object.values(stats).forEach(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const col = document.createElement("div");
+        col.className = "col-sm-4";
+        col.innerHTML = `
+          <div class="border rounded-3 p-3 bg-light h-100">
+            <div class="small text-muted fw-semibold mb-1">${st.label}</div>
+            <div class="fs-5 fw-bold text-dark">${st.correct} / ${st.total} 題</div>
+            <div class="progress mt-2" style="height: 6px;">
+              <div class="progress-bar bg-primary" style="width: ${pct}%;"></div>
+            </div>
+            <div class="small text-muted mt-1">正確率：${st.total > 0 ? pct + "%" : "無出題"}</div>
+          </div>
+        `;
+        statsGrid.appendChild(col);
+      });
+
+      // 錯題重測按鈕狀態
+      document.getElementById("wrongCountBadge").textContent = wrongCount;
+      document.getElementById("retryWrongBtn").disabled = wrongCount === 0;
+
+      // 切換畫面並預設顯示全部檢討
+      document.getElementById("quizSection").classList.add("d-none");
+      document.getElementById("resultSection").classList.remove("d-none");
+      filterReview("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * 檢討列表篩選
+     */
+    function filterReview(mode) {
+      document.getElementById("filterAllBtn").className = mode === "all" ? "btn btn-primary active" : "btn btn-outline-primary";
+      document.getElementById("filterWrongBtn").className = mode === "wrong" ? "btn btn-primary active" : "btn btn-outline-primary";
+      document.getElementById("filterCorrectBtn").className = mode === "correct" ? "btn btn-primary active" : "btn btn-outline-primary";
+
+      const container = document.getElementById("reviewListContainer");
+      container.innerHTML = "";
+
+      const list = state.gradedResults.filter(item => {
+        if (mode === "wrong") return !item.isCorrect;
+        if (mode === "correct") return item.isCorrect;
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="main-card p-5 text-center text-muted">
+            <i class="bi bi-emoji-smile fs-1 text-primary d-block mb-2"></i>
+            此篩選條件下沒有符合的題目！
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach(item => {
+        const q = item.question;
+        const card = document.createElement("div");
+        card.className = `main-card p-4 border-start border-5 ${item.isCorrect ? "border-success" : "border-danger"}`;
+
+        let subDetailHtml = "";
+        if (q.type === "multi_tf") {
+          const uArr = Array.isArray(state.userAnswers[item.index - 1]) ? state.userAnswers[item.index - 1] : [];
+          subDetailHtml = `
+            <ul class="list-group list-group-flush border rounded-3 mb-3 small">
+              ${q.subItems.map((sub, i) => {
+                const ok = uArr[i] === sub.answer;
+                return `
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <span>${escapeHtml(sub.text)}</span>
+                    <span>
+                      <span class="badge ${ok ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger"} me-1">您的答案：${uArr[i] || "未答"}</span>
+                      <span class="badge bg-primary-subtle text-primary">正解：${sub.answer}</span>
+                    </span>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span class="badge ${item.isCorrect ? "bg-success" : "bg-danger"} px-3 py-2">
+                ${item.isCorrect ? '<i class="bi bi-check-lg me-1"></i>答對' : '<i class="bi bi-x-lg me-1"></i>答錯'}
+              </span>
+              <span class="fw-bold">測驗第 ${item.index} 題</span>
+              <span class="badge bg-secondary-subtle text-dark">原始題號 #${String(q.id).padStart(3, "0")}</span>
+            </div>
+            <span class="small text-muted font-monospace">${q.code}</span>
+          </div>
+
+          <p class="mb-2 fw-medium">${escapeHtml(q.prompt)}</p>
+          ${q.statement ? `<div class="statement-box mb-3">${escapeHtml(q.statement)}</div>` : ""}
+          ${q.visualHtml ? `<div class="mb-3">${q.visualHtml}</div>` : ""}
+          ${subDetailHtml}
+
+          <div class="row g-2 mb-3 small">
+            <div class="col-md-6">
+              <div class="p-2 rounded-3 border ${item.isCorrect ? "bg-success-subtle border-success-subtle" : "bg-danger-subtle border-danger-subtle"}">
+                <strong>您的作答：</strong>${escapeHtml(item.userDisplay)}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-2 rounded-3 border bg-primary-subtle border-primary-subtle">
+                <strong>標準答案：</strong>${escapeHtml(item.correctDisplay)}
+              </div>
+            </div>
+          </div>
+
+          <div class="explanation-box">
+            <strong><i class="bi bi-lightbulb-fill me-1"></i>解析與關鍵知識點：</strong><br>
+            ${escapeHtml(q.explanation).replace(/\n/g, "<br>")}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * 錯題重新測驗
+     */
+    function retryWrongQuestions() {
+      const wrongQuestions = state.gradedResults
+        .filter(item => !item.isCorrect)
+        .map(item => prepareQuestionInstance(item.question, state.lastSettings.shuffleOpt));
+      if (wrongQuestions.length > 0) {
+        startQuiz(wrongQuestions);
+      }
+    }
+
+    /**
+     * 同範圍重新亂數抽題
+     */
+    function restartSameSettings() {
+      startQuiz();
+    }
+
+    /**
+     * HTML 字串跳脫防護
+     */
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
